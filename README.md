@@ -12,6 +12,11 @@ Gioco a piattaforme gratuito, da telefono e computer.
 
 Si può aggiungere alla schermata Home. Dopo il primo avvio funziona anche senza rete.
 
+## SuperPezz nel MetaVerso
+
+Dalla schermata iniziale si può scegliere tra il gioco classico e **Gioca nel MetaVerso 3D**: una piazza con quattro mondi da scoprire (bosco, città, Luna e vulcano), con il gatto Mimi come guida.
+Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella `metaverso`.
+
 ## Contenuto
 
 È un sito statico: `index.html` contiene il gioco, i file `.webp` la grafica, `sw.js` l'uso senza rete.
