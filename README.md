@@ -2,7 +2,7 @@
 
 Gioco a piattaforme gratuito, da telefono e computer.
 
-**Gioca:** https://pezzaliapp.github.io/superpezz/
+**Gioca:** https://www.alessandropezzali.it/superpezz/
 
 ## Come si gioca
 
