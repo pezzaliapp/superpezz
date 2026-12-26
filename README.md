@@ -19,7 +19,7 @@ Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella
 
 ## SuperPezz a Garmisch
 
-**Scia a Garmisch** porta SuperPezz sugli sci in quattro prove: slalom, trampolino, discesa e fuga dalla valanga, con medaglie e record.
+**Scia a Garmisch** porta SuperPezz sugli sci in cinque prove: slalom, trampolino, discesa, fuga dalla valanga e snowpark con lo snowboard, con medaglie e record.
 Frecce, mouse o dito per curvare; spazio, clic o tasto Salta per saltare. Serve la rete. I file sono nella cartella `garmisch`.
 
 ## Contenuto
