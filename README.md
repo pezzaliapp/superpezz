@@ -17,6 +17,11 @@ Si può aggiungere alla schermata Home. Dopo il primo avvio funziona anche senza
 Dalla schermata iniziale si può scegliere tra il gioco classico e **Gioca nel MetaVerso 3D**: una piazza con quattro mondi da scoprire (bosco, città, Luna e vulcano), con il gatto Mimi come guida.
 Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella `metaverso`.
 
+## SuperPezz a Garmisch
+
+**Scia a Garmisch** porta SuperPezz sugli sci in quattro prove: slalom, trampolino, discesa e fuga dalla valanga, con medaglie e record.
+Frecce, mouse o dito per curvare; spazio, clic o tasto Salta per saltare. Serve la rete. I file sono nella cartella `garmisch`.
+
 ## Contenuto
 
 È un sito statico: `index.html` contiene il gioco, i file `.webp` la grafica, `sw.js` l'uso senza rete.
