@@ -15,7 +15,8 @@ Si può aggiungere alla schermata Home. Dopo il primo avvio funziona anche senza
 ## SuperPezz nel MetaVerso
 
 Dalla schermata iniziale si può scegliere tra il gioco classico e **Gioca nel MetaVerso 3D**: una piazza con quattro mondi da scoprire (bosco, città, Luna e vulcano), con il gatto Mimi come guida.
-Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella `metaverso`.
+Dagli stessi portali, o dal pulsante con i quattro quadratini, si gioca anche a tre sport contro i pesci: **hockey su ghiaccio**, **basket** e **tennis**.
+Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella `metaverso`. Gli sport sono in `sport.js`; a ogni modifica aumenta il numero dopo `?v=` in `metaverso/index.html`.
 
 ## SuperPezz a Garmisch
 
