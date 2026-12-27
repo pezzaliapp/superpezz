@@ -20,6 +20,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .ib{width:44px;height:44px;border-radius:50%;background:#08110fd0;border:1px solid #2a5547;display:grid;place-items:center;pointer-events:auto;padding:0}.ib svg{width:20px;height:20px;fill:var(--ink)}
 #joy{position:fixed;left:22px;bottom:34px;width:132px;height:132px;border-radius:50%;border:1.5px solid #4ff0c188;background:radial-gradient(#4ff0c122,#08110f99);touch-action:none;display:none}#knob{position:absolute;left:39px;top:39px;width:54px;height:54px;border-radius:50%;background:#4ff0c1cc;box-shadow:0 0 18px #4ff0c1}
 #jump{position:fixed;right:24px;bottom:44px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#7dffdb,#23b68d);color:#04120d;font-weight:800;font-size:20px;box-shadow:0 0 24px #4ff0c166;display:none;touch-action:none}#jump:active{transform:scale(.93)}
+#vw{position:fixed;right:20px;bottom:24px;min-height:46px;padding:2px 18px 0 13px;border-radius:23px;background:#08110fd9;border:1.5px solid #ffcf5a;font-weight:800;display:none;align-items:center;gap:8px;touch-action:none}#vw svg{width:22px;height:22px;fill:var(--amb);margin-top:-2px}.playing.sport #vw{display:flex}.sport #hint{bottom:auto;top:64px;font-size:14px;padding:6px 16px 4px}.touch #vw{bottom:164px;right:12px;width:50px;height:50px;padding:0;justify-content:center;border-radius:50%}.touch #vt{display:none}
 .touch.playing #joy{display:block}.touch.playing #jump{display:block}
 #card{position:fixed;left:50%;bottom:26px;width:min(360px,calc(100vw - 32px));transform:translate(-50%,150%);background:#0b1a16f2;border:1px solid #2a5547;border-radius:16px;padding:14px 18px;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;visibility:hidden}#card.on{transform:translate(-50%,0);visibility:visible}.touch #card{bottom:190px}
 #ct{color:var(--mint);font-size:13px}#card h2{margin:0;font-size:22px;line-height:1.15}#card p{margin:5px 0 12px;font-size:15px;color:#c6ddd5}.cta{display:inline-flex;align-items:center;min-height:44px;padding:2px 20px 0;border-radius:22px;background:var(--mint);color:#04120d;font-weight:800;text-decoration:none}
@@ -44,7 +45,7 @@ h1{margin:0;font-weight:800;font-size:clamp(46px,14vmin,104px);line-height:.95;l
 <div id="bar"><div class="br">Super<b>Pezz</b><small id="sub"></small></div><div class="pills"><div class="pl" id="hp" aria-label="Vite"></div><div class="pl" id="gm"><i id="gem"></i><span id="gn">0/5</span></div><div class="pl" id="sc" hidden></div><div class="pl"><i id="cd"></i><span id="cn">0</span></div><button class="ib" id="mn"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg><span>Giochi</span></button><button class="ib" id="home" aria-label="Torna alla piazza"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg></button><button class="ib" id="snd" aria-label="Audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="wav" d="M16 8v8h2V8zM20 5v14h2V5z"/></svg></button></div></div>
 <div id="toast" aria-live="polite"><div id="ta"></div><div id="tb"></div></div>
 <div id="card"><div id="ct"></div><h2 id="ch"></h2><p id="cp"></p><button class="cta" id="cb">Entra nel mondo</button><a class="cta" id="ca" target="_blank" rel="noopener">Apri PezzaliHub 3D</a></div>
-<div id="joy"><i id="knob"></i></div><button id="jump">Salta</button>
+<div id="joy"><i id="knob"></i></div><button id="jump">Salta</button><button id="vw" aria-label="Cambia visuale"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4zM12 9a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill-rule="evenodd"/></svg><span id="vt">Alle spalle</span></button>
 <img id="bust" src="bust.webp" alt="SuperPezz">
 <div id="title"><div><h1>Super<b>Pezz</b></h1><span class="mv">nel MetaVerso</span></div><div id="low"><p id="ld">Caricamento</p><button id="go" hidden>Gioca</button><div id="alt"><a id="garm" href="../garmisch/">Scia a Garmisch</a><a id="classic" href="../">La corsa al castello</a></div><p id="how">Mouse: tieni premuto per correre, clic per saltare<br>Tastiera: frecce o WASD, spazio per saltare</p><p><small>Terra: immagini NASA Earth Observatory</small></p></div></div>
 <div id="hint"></div>
@@ -53,6 +54,6 @@ h1{margin:0;font-weight:800;font-size:clamp(46px,14vmin,104px);line-height:.95;l
 <div id="fade"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
 <script src="cinema.js?v=2"></script>
-<script src="gioco.js?v=4"></script>
-<script src="sport.js?v=5"></script>
+<script src="gioco.js?v=5"></script>
+<script src="sport.js?v=6"></script>
 </body></html>
