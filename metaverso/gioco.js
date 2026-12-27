@@ -59,7 +59,7 @@ function makePezz(){
     else if(st==='up'){f=P.air<.05?12:13;ln=-.04}else if(st==='down')f=P.v.y>-3?14:15;
     else if(st==='win'){f=14;up=Math.abs(Math.sin(t*5))*.45}
     else f=16+Math.floor(t*9)%12;
-    if(B){setB(f<12?f:f<16?12:13);ln=0}else set(f);const mp=B?bmap:map;if(m.map!==mp)m.map=mp;P.lean+=(ln-P.lean)*Math.min(1,dt*10);P.sv+=(-P.sq*240-P.sv*16)*dt;P.sq+=P.sv*dt;const y=Math.max(.7,1+P.sq*.8);
+    if(P.fo!=null&&st!=='win')f=P.fo;P.hb=B;P.hf=B?(f<12?f:f<16?12:13):f;if(B){setB(P.hf);ln=0}else set(f);const mp=B?bmap:map;if(m.map!==mp)m.map=mp;P.lean+=(ln-P.lean)*Math.min(1,dt*10);P.sv+=(-P.sq*240-P.sv*16)*dt;P.sq+=P.sv*dt;const y=Math.max(.7,1+P.sq*.8);
     g.rotation.y=a;const tw=Math.max(.15,Math.abs(P.bk*2-1)),s=B?tw:(Math.abs(P.fx)<.12?.12*P.face:P.fx)*tw;q.scale.set(s/Math.sqrt(y),y,1);q.rotation.z=P.lean*P.face;q.position.y=up};
   return P}
 
@@ -379,7 +379,7 @@ function view(dt){
     // ripresa d'ingresso: la telecamera arriva dall'alto; appena ti muovi si affretta
     let D2=D,y2=yaw,p2=pit;if(CINE.intro>0){CINE.intro=Math.max(0,CINE.intro-dt*(sp>.5?1.4:.3));if(CINE.intro<.12)document.body.classList.remove('cine');const k=CINE.intro*CINE.intro*(3-2*CINE.intro);D2=D*(1+k*2.1);y2=yaw+k*.95;p2=pit+k*.3}
     tv.set(P.p.x+Math.sin(y2)*Math.cos(p2)*D2,ty+Math.sin(p2)*D2+.35,P.p.z+Math.cos(y2)*Math.cos(p2)*D2);if(!camPos){camPos=tv.clone();camT.set(P.p.x,ty,P.p.z)}else{camPos.lerp(tv,1-Math.exp(-dt*9));tv2.set(P.p.x,ty,P.p.z);camT.lerp(tv2,1-Math.exp(-dt*12))}cam.position.copy(camPos);cam.lookAt(camT)}
-  if(W.sport)eqStep(dt);P.anim(W.sport?sportPose(sp):P.win>0&&sp<.5?'win':P.on?(sp>.5?'run':'idle'):P.v.y>1?'up':'down',sp,dt,time);P.m.color.set(W.tint||'#ffffff');if(state==='title')P.g.visible=false;
+  P.fo=W.sport?eqPose():null;P.anim(W.sport?sportPose(sp):P.win>0&&sp<.5?'win':P.on?(sp>.5?'run':'idle'):P.v.y>1?'up':'down',sp,dt,time);if(W.sport)eqStep(dt);P.m.color.set(W.tint||'#ffffff');if(state==='title')P.g.visible=false;
   if(W.dome)W.dome.position.copy(cam.position);W.sun.target.position.copy(P.p);W.sun.position.copy(P.p).addScaledVector(W.sd,40);
   // cristalli, caramelle, particelle
   for(const q of W.gems)if(!q.got){q.m.rotation.y=time*1.6;q.g.position.y=q.y+Math.sin(time*2+q.y)*.12}

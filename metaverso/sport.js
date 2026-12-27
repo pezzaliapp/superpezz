@@ -32,17 +32,33 @@ function peaks(w,y,col){const mt=TX.far.clone();mt.needsUpdate=true;mt.wrapS=THR
 const wood=()=>std('#c98f4e',{roughness:.5});
 function stick(col='#1d2330'){const g=new THREE.Group(),a=new THREE.Mesh(box3(.055,1.25,.055).translate(0,-.5,0),wood());a.rotation.z=.5;const b=new THREE.Mesh(box3(.46,.13,.06),std(col));b.position.set(.68,-.95,0);const c=new THREE.Mesh(box3(.07,.24,.07),std('#f2f2f2'));c.rotation.z=.5;c.position.set(-.03,.06,0);g.add(a,b,c);g.traverse(o=>o.castShadow=true);return g}
 function racket(col='#e8431f'){const g=new THREE.Group(),r=new THREE.Mesh(new THREE.TorusGeometry(.27,.028,8,28).scale(.84,1,1).translate(0,.66,0),std(col,{roughness:.25})),h=new THREE.Mesh(new THREE.CylinderGeometry(.028,.034,.42,8).translate(0,.2,0),std('#14161c')),n=new THREE.Mesh(new THREE.CircleGeometry(.26,24).scale(.84,1,1).translate(0,.66,0),new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false,opacity:.85,map:ctex(64,64,q=>{q.strokeStyle='#fff';q.lineWidth=1.6;for(let i=4;i<64;i+=8){q.beginPath();q.moveTo(i,0);q.lineTo(i,64);q.moveTo(0,i);q.lineTo(64,i);q.stroke()}})}));n.renderOrder=6;g.add(r,h,n);r.castShadow=h.castShadow=true;return g}
-// l'attrezzo segue il verso del personaggio, che resta quello originale
-let EQ={},eqOn=null,swing=0;
-function setEq(n){for(const k in EQ)EQ[k].visible=k===n;eqOn=n;swing=0}
-function mkEq(){EQ={stick:stick('#c8202a'),racket:racket()};for(const k in EQ){EQ[k].visible=false;P.g.add(EQ[k])}}
-function eqStep(dt){if(!eqOn)return;swing=Math.max(0,swing-dt*3.4);const f=P.back?1:P.face,e=EQ[eqOn],k=Math.sin(Math.min(1,(1-swing)*1.25)*Math.PI)*(swing>0?1:0),run=Math.hypot(P.v.x,P.v.z)>1&&P.on?Math.sin(P.ph*.52)*.08:0;e.scale.x=f;
-  if(eqOn==='stick'){e.position.set(.36*f,.98+run*.3,P.back?-.14:.14);e.rotation.z=(-.12+k*1.5+(jh&&sp0.own===P?-.75*Math.min(1,sp0.ch):0))*f}
-  else{e.position.set(.5*f,.95+run*.5,P.back?-.14:.14);e.rotation.z=(-.55-k*1.7+(jh&&!swing?.7:0))*f}}
+// posizione del pugno in ogni fotogramma (0-1, da sinistra e dall'alto): di profilo e di schiena
+const HF=[[.53,.66],[.58,.6],[.59,.59],[.57,.6],[.59,.68],[.66,.67],[.73,.57],[.74,.52],[.75,.52],[.74,.55],[.71,.62],[.62,.67],[.67,.235],[.67,.235],[.67,.235],[.67,.235]],HI=[.7,.745],
+ HB=[[.75,.66],[.735,.69],[.72,.7],[.72,.7],[.74,.685],[.755,.655],[.8,.58],[.79,.54],[.79,.52],[.8,.515],[.81,.54],[.8,.58],[.84,.33],[.74,.73]];
+// mazza di SuperPezz: il manico va sempre dal pugno alla paletta sul ghiaccio
+function heroStick(){const g=new THREE.Group(),sh=new THREE.Mesh(new THREE.CylinderGeometry(.03,.034,1,10).translate(0,-.5,0),wood()),tp=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.2,10),std('#f2f2f2')),b=new THREE.Mesh(box3(.4,.12,.05).translate(.17,0,0),std('#c8202a'));g.add(sh,tp,b);g.traverse(o=>o.castShadow=true);return Object.assign(g,{sh,tp,b})}
+let EQ={},eqOn=null,swing=0;const h0=new V3(),h1=new V3(),hd_=new V3(),DOWN=new V3(0,-1,0);
+function setEq(n){for(const k in EQ)EQ[k].visible=k===n;eqOn=n;swing=0;P.fo=null}
+function mkEq(){const r=racket();r.children.forEach(c=>c.position.y-=.1);EQ={stick:heroStick(),racket:r};for(const k in EQ){EQ[k].visible=false;P.g.add(EQ[k])}}
+// durante il colpo il braccio si stende davvero, con i fotogrammi della corsa
+function eqPose(){if(!eqOn||!P.on)return null;if(swing>0)return[8,8,7,6,5][Math.min(4,Math.floor(swing*5))];return W.id==='hockey'&&W.sport.arm?5:null}
+function hand(o){const[u,v]=P.hb?HB[P.hf]:HF[P.hf]||HI,q=P.q,x=(u-.5)*1.77*q.scale.x,y=((1-v)*2.36-.045)*q.scale.y,r=q.rotation.z;return o.set(x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r)+q.position.y,-.05)}
+function eqStep(dt){if(!eqOn)return;swing=Math.max(0,swing-dt*3.2);const f=P.hb?1:P.face,e=EQ[eqOn],sx=P.q.scale.x;hand(h0);
+  if(eqOn==='racket'){const up=P.hb?P.hf===12:P.hf>11&&P.hf<16,k=1-swing;e.position.copy(h0);e.scale.x=sx;
+    // caricamento all'indietro, poi colpo in avanti
+    const a=swing>0?(k<.25?.55-k*1.2:.25-Math.min(1,(k-.25)*2.6)*(up?1.9:1.75)):up?.05:-.62;e.rotation.z=(e.a=(e.a??a)+(a-(e.a??a))*Math.min(1,dt*30))*f}
+  else{const G=W.sport.bot(),a=P.g.rotation.y,c=Math.cos(a),s=Math.sin(a);
+    if(swing>0){const k=1-swing,t=Math.min(1,k*2.4);h1.set((-.55+t*1.6)*f,.42-Math.sin(t*Math.PI)*.36+Math.max(0,k-.45)*.9,.12)}
+    else if(W.sport.arm)h1.set(-(.35+sp0.ch*.4)*f,.2+sp0.ch*.55,.1);
+    else if(G.own===P){const x=G.pu.x-P.p.x,z=G.pu.z-P.p.z;h1.set((x*c-z*s)*.84,.07,(x*s+z*c)*.84);h1.x-=.17*f}
+    else h1.set(h0.x+.42*f,.07,P.hb?-.3:.12);
+    (e.t??=h1.clone()).lerp(h1,Math.min(1,dt*26));hd_.copy(e.t).sub(h0);const l=hd_.length()||1;hd_.divideScalar(l);
+    e.sh.quaternion.setFromUnitVectors(DOWN,hd_);e.sh.position.copy(h0).addScaledVector(hd_,-.24);e.sh.scale.y=l+.24;e.tp.quaternion.copy(e.sh.quaternion);e.tp.position.copy(h0).addScaledVector(hd_,-.16);
+    e.b.position.copy(e.t);e.b.scale.x=f;e.b.rotation.z=swing>0||W.sport.arm?.25*f:0}}
 let sp0={own:null,ch:0};
 // pesce sportivo
-function player(w,tone,s,tool){const f=fishMesh(tone);f.g.scale.setScalar(s);w.s.add(f.g);const o={...f,x:0,z:0,y:0,vx:0,vz:0,ry:0,s,sw:0,tool:null};if(tool){o.tool=tool;tool.scale.setScalar(1/s*1.05);f.g.add(tool)}return o}
-function swim(f,t,dt,y,face){const sp=Math.hypot(f.vx,f.vz);if(face===undefined)face=sp>.6?Math.atan2(f.vx,f.vz):f.ry;let d=face-f.ry;d=Math.atan2(Math.sin(d),Math.cos(d));f.ry+=d*Math.min(1,dt*9);f.g.position.set(f.x,y+Math.sin(t*3+f.s)*.05,f.z);f.g.rotation.set(sp*.02,f.ry,0);f.t.rotation.y=Math.sin(t*(7+sp*1.6))*.55;f.f.forEach((q,i)=>q.rotation.z=Math.sin(t*9)*.5*(i?1:-1));f.sw=Math.max(0,f.sw-dt*3.2)}
+function player(w,tone,s,tool){const f=fishMesh(tone);f.g.scale.setScalar(s);w.s.add(f.g);const o={...f,x:0,z:0,y:0,vx:0,vz:0,ry:0,s,sw:0,tool:null};if(tool){o.tool=tool;tool.scale.setScalar((tool.k||1.05)/s);tool.position.set(.44,.11,.02);f.f[1].add(tool)}return o}
+function swim(f,t,dt,y,face){const sp=Math.hypot(f.vx,f.vz);if(face===undefined)face=sp>.6?Math.atan2(f.vx,f.vz):f.ry;let d=face-f.ry;d=Math.atan2(Math.sin(d),Math.cos(d));f.ry+=d*Math.min(1,dt*9);f.g.position.set(f.x,y+Math.sin(t*3+f.s)*.05,f.z);f.g.rotation.set(sp*.02,f.ry,0);f.t.rotation.y=Math.sin(t*(7+sp*1.6))*.55;f.f.forEach((q,i)=>q.rotation.z=f.tool&&i?-.12+Math.sin(t*5)*.07:Math.sin(t*9)*.5*(i?1:-1));f.sw=Math.max(0,f.sw-dt*3.2)}
 const toward=(f,x,z,mx,ac,dt)=>{const dx=x-f.x,dz=z-f.z,d=Math.hypot(dx,dz)||1e-6,k=Math.min(1,d/.9),ex=dx/d*mx*k-f.vx,ez=dz/d*mx*k-f.vz,e=Math.hypot(ex,ez)||1e-6,q=Math.min(1,ac*dt/e);f.vx+=ex*q;f.vz+=ez*q;f.x+=f.vx*dt;f.z+=f.vz*dt;return d};
 function blobAt(w){const m=new THREE.Mesh(blob.geometry,blob.material.clone());m.renderOrder=6;w.s.add(m);return(x,z,y,s=1,g=.03)=>{const k=Math.max(.3,1-Math.max(0,y)*.1);m.position.set(x,g,z);m.scale.setScalar(s*k);m.material.opacity=.55*k}}
 const cheer=(w,k=1)=>{w.cheer=Math.min(1.2,(w.cheer||0)+k)};
@@ -84,7 +100,7 @@ function mkHockey(){const w=world('hockey','Hockey su ghiaccio'),S=w.s;w.exp=1;w
   const red=std('#e0222c',{roughness:.3,metalness:.2}),nt=ctex(64,64,g=>{g.strokeStyle='#fff';g.lineWidth=3;g.strokeRect(0,0,64,64)},1);
   const net=x=>{const s=Math.sign(x),g=new THREE.Group();for(const z of[-GW,GW]){const p=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,1.45,12).translate(0,.72,0),red);p.position.z=z;p.castShadow=true;g.add(p)}const b=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,GW*2+.13,12).rotateX(Math.PI/2),red);b.position.y=1.45;b.castShadow=true;g.add(b);const mm=(a,c)=>{const t=nt.clone();t.needsUpdate=true;t.repeat.set(a*5,c*5);return new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false})};const k=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,1.62),mm(2.7,1.6));k.rotation.set(0,Math.PI/2,0);k.position.set(s*.75,.7,0);g.add(k);const tp=new THREE.Mesh(new THREE.PlaneGeometry(GW*2,.8),mm(2.7,.8));tp.rotation.set(-Math.PI/2,0,Math.PI/2);tp.position.set(s*.38,1.44,0);g.add(tp);for(const z of[-GW,GW]){const q=new THREE.Mesh(new THREE.PlaneGeometry(.75,1.44),mm(.75,1.44));q.position.set(s*.38,.72,z);g.add(q)}g.position.x=x;S.add(g);return g};net(-GX);net(GX);
   // giocatori
-  const fo=player(w,'#d0467a',1.75,(()=>{const s=stick('#14305e'),g=new THREE.Group();s.rotation.y=-Math.PI/2;s.position.set(.35,.42,.2);g.add(s);return g})()),gk=player(w,'#7a4fff',1.9),sf=blobAt(w),sg2=blobAt(w),sp=blobAt(w),sm2=blobAt(w);
+  const fo=player(w,'#d0467a',1.75,(()=>{const s=stick('#14305e'),g=new THREE.Group();s.rotation.y=-Math.PI/2;g.add(s);g.k=1.22;return g})()),gk=player(w,'#7a4fff',1.9),sf=blobAt(w),sg2=blobAt(w),sp=blobAt(w),sm2=blobAt(w);
   const mm=new THREE.Mesh(new THREE.PlaneGeometry(1.5*457/700,1.5).translate(0,.75,0),new THREE.MeshBasicMaterial({map:TX.mimi,transparent:true,alphaTest:.35,toneMapped:false,fog:false,side:THREE.DoubleSide}));TX.mimi.repeat.set(.5,1);mm.castShadow=true;mm.renderOrder=5;S.add(mm);
   const pk=add(w,new THREE.CylinderGeometry(.2,.2,.1,20),std('#0b0c10',{roughness:.4})),pg=spr(0x4ff0c1,1.5,.5);S.add(pg);const aim2=new THREE.Mesh(new THREE.PlaneGeometry(1,.16).rotateX(-Math.PI/2).translate(.5,0,0),new THREE.MeshBasicMaterial({color:0xffcf2a,transparent:true,opacity:.85,depthWrite:false,toneMapped:false}));aim2.renderOrder=4;S.add(aim2);
   // riflesso sul ghiaccio
@@ -210,7 +226,7 @@ function mkTennis(){const w=world('tennis','Tennis sulle nuvole'),S=w.s;gT??=gra
   ['PEZZALIHUB','NEXUM','NOWCAST','AGORÀ'].forEach((n,i)=>board(w,n,['#4ff0c1','#ff5ac8','#5ab8ff','#ffcf5a'][i],-9+i*6,.62,-8.2,4.4));stands(w,-9.6,-11,11,3,std('#3b6f5c',{roughness:.85}));
   // seggiolone con Mimi arbitra
   const um=std('#f4f4f4');for(const[a,b]of[[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]])add(w,box3(.08,2,.08).translate(0,1,0),um,a,0,-CZ-1.6+b);add(w,box3(1,.1,1),std('#e8431f'),0,2,-CZ-1.6);const mm=new THREE.Mesh(new THREE.PlaneGeometry(1.3*457/700,1.3).translate(0,.65,0),new THREE.MeshBasicMaterial({map:TX.mimi,transparent:true,alphaTest:.35,toneMapped:false,fog:false,side:THREE.DoubleSide}));TX.mimi.repeat.set(.5,1);mm.position.set(0,2.04,-CZ-1.6);mm.castShadow=true;S.add(mm);
-  const fo=player(w,'#ff8a2a',1.75,(()=>{const g=new THREE.Group(),r=racket('#2f6fe0');r.rotation.set(.5,Math.PI/2*0,-.8);r.position.set(.42,.05,.1);g.add(r);return g})()),sf=blobAt(w),sb=blobAt(w);
+  const fo=player(w,'#ff8a2a',1.75,(()=>{const g=new THREE.Group(),r=racket('#2f6fe0');r.children.forEach(c=>c.position.y-=.08);r.rotation.y=Math.PI/2;g.add(r);g.k=1.5;return g})()),sf=blobAt(w),sb=blobAt(w);
   const bm=add(w,new THREE.SphereGeometry(.13,18,14),std('#d8ff3a',{roughness:.7,emissive:0x3a4a00})),bg2=spr(0xe4ff5a,.9,.5);S.add(bg2);const mark=new THREE.Mesh(new THREE.RingGeometry(.42,.56,36).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xfff06a,transparent:true,opacity:.9,depthWrite:false,toneMapped:false}));mark.renderOrder=4;S.add(mark);
   const G=w.sport={btn:'Colpisci',eq:'racket',help:'Vai sul cerchio giallo e colpisci quando diventa verde',intro:['Tennis sulle nuvole','Vince chi arriva a 2 game']};
   const g=13;let a,o,ga,go_,srv,b,last,bn,wait,phase,hold,rally,plan;
@@ -239,7 +255,7 @@ function mkTennis(){const w=world('tennis','Tennis sulle nuvole'),S=w.s;gT??=gra
     else toward(fo,CX-1.2,clamp(b.z*.25,-1.5,1.5),4.6,14,dt);fo.x=clamp(fo.x,1,CX+3);
     if(Math.abs(b.x)>24||Math.abs(b.z)>14||b.y<-1){point(bn>=1?last===P:last!==P)}};
   G.focus=()=>port()?[clamp(P.p.x*.35-2.2,-6.5,-2),P.p.z*.35]:[P.p.x*.1+.6,.3];G.cam=[15.6,.44,14.2,.46];G.look=1;
-  G.draw=dt=>{swim(fo,time,dt,1.12,Math.atan2(b.x-fo.x,b.z-fo.z)*1);fo.tool.rotation.y=-Math.sin(fo.sw*Math.PI)*1.9;fo.tool.rotation.x=-Math.sin(fo.sw*Math.PI)*.4;bm.position.set(b.x,b.y,b.z);bg2.position.copy(bm.position);sb(b.x,b.z,b.y,.34,.05);sf(fo.x,fo.z,.5,1.15,.05);mm.rotation.y=Math.atan2(cam.position.x,cam.position.z+CZ+1.6);TX.mimi.offset.x=time%3.1<.15?.5:0;
+  G.draw=dt=>{swim(fo,time,dt,1.12,Math.atan2(b.x-fo.x,b.z-fo.z)*1);fo.tool.rotation.x=.75+(fo.sw>.7?-(1-fo.sw)*3.6:-Math.sin(fo.sw/.7*Math.PI/2)*1.08+Math.sin(fo.sw/.7*Math.PI)*1.3);bm.position.set(b.x,b.y,b.z);bg2.position.copy(bm.position);sb(b.x,b.z,b.y,.34,.05);sf(fo.x,fo.z,.5,1.15,.05);mm.rotation.y=Math.atan2(cam.position.x,cam.position.z+CZ+1.6);TX.mimi.offset.x=time%3.1<.15?.5:0;
     mark.visible=phase==='play'&&last===fo;if(mark.visible){let x,z;if(bn===0){const[lx,lz]=land();x=lx+b.vx*.8*.34;z=lz+b.vz*.8*.34}else{x=b.x+b.vx*.2;z=b.z+b.vz*.2}mark.position.set(Math.min(x,-1),.05,z);mark.scale.setScalar(1.25+Math.sin(time*9)*.12);const n=Math.hypot(b.x-P.p.x,b.z-P.p.z)<1.95;mark.material.color.set(n?0x4ff0c1:0xfff06a)}};
   G.bot=()=>({b,last,bn,phase,srv,ga,go_,a,o,fo,mark:mark.visible?[mark.position.x,mark.position.z]:null,wait});
   return w}
