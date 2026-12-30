@@ -23,6 +23,11 @@ Si gioca con tocco, mouse o tastiera e serve la rete. I file sono nella cartella
 **Scia a Garmisch** porta SuperPezz sugli sci in sei prove: slalom, trampolino, discesa, fuga dalla valanga, snowpark con lo snowboard e slittino sulla pista di ghiaccio, con medaglie e record.
 Frecce, mouse o dito per curvare; spazio, clic o tasto Salta per saltare (nello slittino, per spingere alla partenza). Serve la rete. I file sono nella cartella `garmisch`.
 
+## SuperPezz al mare
+
+**Gare al mare** porta SuperPezz in tre gare contro i pesci: regata su un Laser a vela, giro delle isole in moto d'acqua e gran premio su un motoscafo offshore al tramonto. La medaglia dipende dal posto all'arrivo.
+Frecce, mouse o dito per curvare; spazio, clic o pulsante tenuto premuto per il turbo o, sul Laser, per sporgersi nelle raffiche. In aria con la moto d'acqua lo stesso comando fa la giravolta. Serve la rete. I file sono nella cartella `mare`; a ogni modifica aumenta il numero dopo `?v=` in `mare/index.html`.
+
 ## Contenuto
 
 È un sito statico: `index.html` contiene il gioco, i file `.webp` la grafica, `sw.js` l'uso senza rete.
