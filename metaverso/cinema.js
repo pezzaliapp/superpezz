@@ -11,7 +11,8 @@ const LOOK={
 
 // ---- dettaglio dei materiali: grana, rilievo e consumo della pietra ----
 const DN=`varying vec3 vDp;
-float dh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+// formula stabile: la precedente, sui telefoni, poteva spezzare i disegni in quadretti
+float dh(vec3 p){p=p-251.*floor(p/251.);p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float dn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(dh(i),dh(i+vec3(1,0,0)),f.x),mix(dh(i+vec3(0,1,0)),dh(i+vec3(1,1,0)),f.x),f.y),mix(mix(dh(i+vec3(0,0,1)),dh(i+vec3(1,0,1)),f.x),mix(dh(i+vec3(0,1,1)),dh(i+vec3(1,1,1)),f.x),f.y),f.z);}
 `;
 function dress1(m,amt){m.onBeforeCompile=s=>{s.uniforms.dA={value:amt};
