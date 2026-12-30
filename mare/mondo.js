@@ -104,7 +104,7 @@ const cil=(r0,r1,h,c,x=0,y=0,z=0,rx=0,rz=0)=>tint(new THREE.CylinderGeometry(r0,
 const vern=(o={})=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.22,metalness:.05,side:THREE.DoubleSide,...o});
 function mBarca(tipo,col,num){const g=new THREE.Group(),o={g,tipo};const add=(L,m=vern())=>{const k=new THREE.Mesh(merge(L),m);k.castShadow=k.receiveShadow=true;g.add(k);return k};
   if(tipo==='laser'){add([...scafo([[-2.35,.03,.3,.52],[-2,.3,.06,.5],[-1.3,.56,-.06,.46],[-.3,.7,-.1,.42],[.9,.7,-.08,.4],[1.9,.6,-.02,.4]],'#f7fafc','#ffffff','#f2f6fa',.5),bx(0,.455,.75,.72,.03,1.5,'#c3d2de'),bx(0,.5,-.35,.1,.22,.42,'#e8eef4'),bx(.38,.47,.75,.05,.08,1.55,col),bx(-.38,.47,.75,.05,.08,1.55,col),bx(0,.05,2,.05,.9,.3,'#e8eef4'),bx(0,-.35,-.3,.05,.7,.34,'#e8eef4')]);
-    const t=new THREE.Group();t.position.set(0,.62,1.9);const tb=new THREE.Mesh(merge([bx(0,0,-.5,.04,.04,1.1,'#c9d3de'),bx(.0,.04,-1.05,.03,.03,.5,'#20262e')]),vern());t.add(tb);g.add(t);o.barra=t;
+    const t=new THREE.Group();t.position.set(0,.62,1.9);const tb=new THREE.Mesh(merge([bx(0,0,-.5,.04,.04,1.1,'#c9d3de'),...(num==='SP'?[]:[bx(.0,.04,-1.05,.03,.03,.5,'#20262e')])]),vern());t.add(tb);g.add(t);o.barra=t;
     const mt=new THREE.Mesh(merge([cil(.045,.06,5.9,'#dfe6ec',0,3.35,0)]),vern({roughness:.3}));mt.position.z=-1.05;mt.castShadow=true;g.add(mt);
     const r=new THREE.Group();r.position.set(0,0,-1.05);g.add(r);o.vela=r;r.add(new THREE.Mesh(merge([bx(0,1.02,1.35,.06,.07,2.7,'#dfe6ec')]),vern()));
     // la vela e' una superficie curva che si gonfia dal lato giusto
