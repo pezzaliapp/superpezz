@@ -41,7 +41,7 @@ canvas{display:block;touch-action:none}button{font:inherit;color:inherit;border:
 #fb{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(300px,52vw);text-align:center;font-size:16px;text-shadow:0 1px 5px #0a1c40}#fb div{height:14px;border-radius:7px;background:#12264dcc;overflow:hidden;margin-top:3px}#ff{display:block;height:100%;background:linear-gradient(90deg,#ff3b7a,#ffc62b);transform-origin:0 50%}#fb.on div{box-shadow:0 0 0 3px #ffc62b}
 #vento{position:fixed;left:max(14px,env(safe-area-inset-left));top:86px;width:104px;height:104px}#vento.no circle:first-child{stroke:#ff5a45;stroke-width:5}body:not(.playing) #vento,body:not(.playing) #fb,body:not(.playing) #cue{display:none}#cue.pic{font-size:clamp(26px,6vmin,46px);-webkit-text-stroke-width:6px}#jump.giu{transform:translateY(5px);box-shadow:0 1px 0 #7d1210}
 .touch #fb{bottom:176px;left:auto;right:24px;transform:none;width:108px}.touch #jump{font-size:22px}@media(max-width:560px){#pos{font-size:40px}.sx{gap:8px}#vento{top:78px;width:92px;height:92px}.pills{gap:6px}.pl{height:40px;padding:0 9px}.ib{width:40px;height:40px}#en{white-space:nowrap;font-size:14px}#tm{font-size:26px}#bar{gap:6px}}@media(max-width:400px){#p2{display:none}}
-</style></head><body>
+#rx{white-space:pre-line}</style></head><body>
 <div id="stage"></div>
 <div id="bar"><div class="sx"><div id="pos"></div><div><div id="en"></div><div id="tm"></div></div></div><div class="pills"><div class="pl" id="p2"><i id="ic"></i><span id="h2"></span></div><div class="pl"><span id="kmh">0</span><small>nodi</small></div><button class="ib" id="pz" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button class="ib" id="snd"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 8v8h2V8zM20 5v14h2V5z"/></svg></button></div></div>
 <div id="fb" hidden><span>Turbo</span><div><i id="ff"></i></div></div>
@@ -58,6 +58,6 @@ canvas{display:block;touch-action:none}button{font:inherit;color:inherit;border:
 // a ogni aggiornamento aumenta il numero dopo ?v=
 // carica i pezzi in ordine e riprova se la rete cade per un attimo
 (async()=>{const load=(u,n=3)=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();n>0?setTimeout(()=>load(u,n-1).then(ok,no),900):no()};document.body.append(s)});
-try{for(const u of['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','cinema.js?v=1','mondo.js?v=1','gioco.js?v=1'])await load(u)}catch{document.getElementById('ldt').textContent='La connessione è debole e il gioco non si carica. Riapri la pagina quando il segnale torna.'}})();
+try{for(const u of['https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js','cinema.js?v=1','mondo.js?v=2','gioco.js?v=2'])await load(u)}catch{document.getElementById('ldt').textContent='La connessione è debole e il gioco non si carica. Riapri la pagina quando il segnale torna.'}})();
 </script>
 </body></html>
