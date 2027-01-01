@@ -28,6 +28,11 @@ Frecce, mouse o dito per curvare; spazio, clic o tasto Salta per saltare (nello 
 **Gare al mare** porta SuperPezz in tre gare contro i pesci: regata su un Laser a vela, giro delle isole in moto d'acqua e gran premio su un motoscafo offshore al tramonto. La medaglia dipende dal posto all'arrivo. Il rivale più veloce è Capitan Squalo, con la barca nera numero 13.
 Frecce, mouse o dito per curvare; spazio, clic o pulsante tenuto premuto per il turbo o, sul Laser, per sporgersi nelle raffiche. In aria con la moto d'acqua lo stesso comando fa la giravolta. Serve la rete. I file sono nella cartella `mare`; a ogni modifica aumenta il numero dopo `?v=` in `mare/index.html`.
 
+## SuperPezz avventura
+
+**Avventura** porta SuperPezz in quattro sport: sci d'acqua dietro al motoscafo di Capitan Squalo, surf con salti e tubi, canoa tra le rapide contro Squalo e i pesci, parapendio dalla montagna fino alla zattera. Medaglie e record restano salvati nel browser.
+Frecce, mouse o dito per curvare; spazio, clic o pulsante per saltare, pagaiare forte o frenare. Serve la rete. I file sono nella cartella `avventura`; a ogni modifica aumenta il numero dopo `?v=` in `avventura/index.html`.
+
 ## Contenuto
 
 È un sito statico: `index.html` contiene il gioco, i file `.webp` la grafica, `sw.js` l'uso senza rete.

@@ -37,14 +37,14 @@ canvas{display:block;touch-action:none}button{font:inherit;color:inherit;border:
 @media(max-width:380px) and (orientation:portrait){#evs{gap:8px}.ev{padding:9px 10px}.ev b{font-size:20px;padding-right:36px}}@media(max-width:345px) and (orientation:portrait){.ev span{font-size:12px}.ev b{font-size:18px}}
 @media(max-height:460px) and (orientation:landscape){#menu{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);grid-template-rows:none;padding:8px 16px;gap:6px 16px;align-content:center;background:linear-gradient(90deg,#0d2a6400,#0d2a6466)}.tx,#evs,#cl{grid-column:2}.tx{text-align:left}h1{font-size:34px}h1 span{display:inline;margin-left:10px}#how{display:none}.ev{min-height:0;padding:6px 13px 5px}.ev b{font-size:20px}.ev span{font-size:14px;margin:1px 0 2px}.ev small{font-size:13px}#cl a{min-height:40px;font-size:15px}#bust{left:1vw;transform:none;width:auto;height:92vh;bottom:0}.bx{padding:12px 20px}#rm{width:44px;height:44px}.bx h2{font-size:25px;margin:2px 0}#rv{font-size:30px}.bt{flex-direction:row;margin-top:8px}.bt button{flex:1;font-size:16px!important;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){.ev{transition:none}#toast.on,#big.on{animation-timing-function:step-end}}
-</style></head><body>
+@media(max-width:430px){#cl{gap:6px}#cl a{padding:0 11px;font-size:15px}}@media(max-width:350px){#cl{gap:4px}#cl a{padding:0 8px;font-size:14px}}</style></head><body>
 <div id="stage"></div>
 <div id="bar"><div><div id="en"></div><div id="tm"></div></div><div class="pills"><div class="pl" id="p2"><i id="ic"></i><span id="h2"></span></div><div class="pl"><span id="kmh">0</span><small>km/h</small></div><button class="ib" id="pz" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button class="ib" id="snd"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 8v8h2V8zM20 5v14h2V5z"/></svg></button></div></div>
 <div id="avb" hidden><div><i id="avf"></i></div><span id="avt"></span></div>
 <div id="gauge" hidden><i id="ndl"></i></div><div id="cue" hidden></div>
 <div id="toast" aria-live="polite"><div id="ta"></div><div id="tb"></div></div><div id="big"></div>
 <button id="jump">Salta</button>
-<div id="menu" hidden><img id="bust" src="bust.webp" alt="SuperPezz"><div class="tx"><h1>SuperPezz<span>a Garmisch</span></h1><p id="how"></p></div><div id="evs"></div><div id="cl"><a href="../metaverso/">MetaVerso</a><a href="../mare/">Mare</a><a href="../">Castello</a></div></div>
+<div id="menu" hidden><img id="bust" src="bust.webp" alt="SuperPezz"><div class="tx"><h1>SuperPezz<span>a Garmisch</span></h1><p id="how"></p></div><div id="evs"></div><div id="cl"><a href="../metaverso/">MetaVerso</a><a href="../mare/">Mare</a><a href="../avventura/">Avventura</a><a href="../">Castello</a></div></div>
 <div id="res" class="pan" hidden><div class="bx"><i id="rm" class="md m3"></i><h2 id="rt"></h2><div id="rv"></div><p id="rx"></p><p id="rr"></p><div class="bt"><button id="again">Riprova</button><button id="next"></button><button id="hm">Tutte le prove</button></div></div></div>
 <div id="pau" class="pan" hidden><div class="bx"><h2>Pausa</h2><div class="bt"><button id="rip">Continua</button><button id="rst">Ricomincia</button><button id="esc">Tutte le prove</button></div></div></div>
 <div id="white" class="on"><span id="ldt">Sto preparando le piste</span></div>
