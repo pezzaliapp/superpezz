@@ -40,7 +40,7 @@ const VG={...VP,capelli:[2,260,167,174,80,138,80,38],schiena:[174,260,122,163,61
 // e li disegna di schiena o di profilo secondo da dove guarda la telecamera.
 function mkFig(){const{q,g,U,p,pz,osso}=corpo(TX.guida,TX.guidaR,VG,512),n=new V3(),r=new V3(),t=new V3(),O=new V3();let F=1,die=true;
   return{q,upd(o){const C=cam.position,H=o.H,cy=Math.atan2(C.x-H.x,C.z-H.z);n.set(Math.sin(cy),0,Math.cos(cy));r.set(Math.cos(cy),0,-Math.sin(cy));
-    O.copy(C).sub(H).normalize().multiplyScalar(o.bias||0).add(H);q.position.copy(O);q.rotation.set(0,cy,0);
+    O.copy(C).sub(H).normalize().multiplyScalar(o.bias||0).add(H);q.position.copy(O);q.rotation.set(0,cy,0);q.material.depthTest=!o.sopra;
     const den=(O.x-C.x)*n.x+(O.z-C.z)*n.z,pr=w=>{const d=(w.x-C.x)*n.x+(w.z-C.z)*n.z,f=d<-.5?den/d:1,x=C.x+(w.x-C.x)*f-O.x,z=C.z+(w.z-C.z)*f-O.z;return[x*r.x+z*r.z,C.y+(w.y-C.y)*f-O.y]};
     const a0=pr(H),TL=97*VU,k0=pr(t.copy(H).addScaledVector(o.D,TL)),dx=k0[0]-a0[0],dy=k0[1]-a0[1],l=Math.hypot(dx,dy)||.01,m=cl(l,TL*.8,TL*1.03),nk=[a0[0]+dx/l*m,a0[1]+dy/l*m];
     const ml=pr(o.ml),mr=pr(o.mr),pl=o.pl&&pr(o.pl),pd=o.pl&&pr(o.pd),fx=Math.sin(o.hb),fz=-Math.cos(o.hb),rel=wr(o.hb-Math.atan2(H.x-C.x,-(H.z-C.z)));

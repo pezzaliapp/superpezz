@@ -125,7 +125,7 @@ SP.surf={dur:60,nuovo(){seed=59;const w=world('mare','surf');w.wv=[onda(.3,34,.1
     // il corpo guarda la riva: di profilo, col viso sempre visibile
     const hb=Math.PI/2-.12+b.th*.3-sp,ft=s=>g.localToWorld(new V3(s*.03,.06,s*.44)),la=fw.clone(),on=Math.sin(time*5)*.05,dx=latV(cy_()),ml=H.clone().addScaledVector(D,.4).addScaledVector(la,.5).addScaledVector(dx,.62),md=H.clone().addScaledVector(D,.36).addScaledVector(la,-.45).addScaledVector(dx,-.66);ml.y+=on+.16*Math.max(0,b.st);md.y-=on-.2*Math.max(0,-b.st)-.12*b.tu;
     if(ab){H.set(b.x,b.y+.1,b.z);D.set(Math.sin(time*9)*.14,1,0);ml.copy(H).add(new V3(-.5,.95+on*3,0));md.copy(H).add(new V3(.5,.95-on*3,0))}
-    fig.upd({H,D,hb:ab?0:hb,ml,mr:md,pl:ab?null:ft(-1),pd:ab?null:ft(1),bias:1.1,testa:-b.st*.04});
+    fig.upd({H,D,hb:ab?0:hb,ml,mr:md,pl:ab?null:ft(-1),pd:ab?null:ft(1),bias:1.1,testa:-b.st*.04,sopra:!ab});
     w.sl.upd(b.s*9-Math.sin(th)*.9,b.z+.9*Math.cos(th),b.th,b.air||ab?0:1,dt);
     if(state==='play'||state==='count'){if(!b.air&&!ab){let q=dt*(36+Math.abs(b.st)*120)*(touch?.6:1);while(q>Math.random()){q--;const k=Math.random();parts.add(b.x-fw.x*1.1+nx*.1,b.y+.1-fw.y,b.z+1.1*Math.cos(th),nx*(1+k*3)+(b.st<0?2:0)*k,1+k*3*(.4+Math.abs(b.st)),-b.v*.25+Math.random()*3,.7)}}
       let q=dt*(touch?70:130);while(q>Math.random()){q--;const d=Math.random()*9-3,p=ON.P(d,1);parts.add(p[0]+Math.random()*.4,p[1]+ON.Y0,-(b.c+d),.6+Math.random()*1.6,Math.random()*1.5,-b.cv*.55,.7)}}
