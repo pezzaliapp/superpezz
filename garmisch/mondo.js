@@ -44,11 +44,11 @@ function peaks(){if(peaksG)return peaksG;const A=touch?380:620,B=touch?60:96,P=[
     const r1=rd(.0034,5),r2=rd(.0078,9),r3=rd(.018,2),r4=rd(.043,6);const rg=r1*.46+r2*.28+r3*.16+r4*.1;return y*(.36+.42*rg)+rg*(40+130*sm(700,1500,r))+fb(x*.01,z*.01)*30*sm(1500,700,r)};
   for(let j=0;j<B;j++){const r=620+Math.pow(j/(B-1),1.15)*2100;for(let i=0;i<=A;i++){const a=i/A*TAU;P.push(Math.sin(a)*(j?r:560),j?h(i===A?0:a,r):-900,-Math.cos(a)*(j?r:560));if(j<B-1&&i<A){const o=j*(A+1)+i;I.push(o,o+1,o+A+2,o,o+A+2,o+A+1)}}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
-  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({fog:false,toneMapped:false,uniforms:{l:{value:new V3(-.55,.42,-.6).normalize()}},vertexShader:'varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:DN.replace('varying vec3 vDp;','')+`uniform vec3 l;varying vec3 p,n;void main(){vec3 N=normalize(n);vec3 g=vec3(p.x*.05,p.y*.013,p.z*.05);float a=dn(g)*.5+dn(g*2.3)*.3+dn(g*5.1)*.2,b=dn(p*.006);
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({fog:false,toneMapped:false,uniforms:{l:{value:new V3(-.55,.42,-.6).normalize()},nb:{value:new THREE.Vector4(1,1,1,0)}},vertexShader:'varying vec3 p,n;void main(){p=position;n=normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:DN.replace('varying vec3 vDp;','')+`uniform vec3 l;uniform vec4 nb;varying vec3 p,n;void main(){vec3 N=normalize(n);vec3 g=vec3(p.x*.05,p.y*.013,p.z*.05);float a=dn(g)*.5+dn(g*2.3)*.3+dn(g*5.1)*.2,b=dn(p*.006);
    vec3 M=normalize(N+(vec3(dn(g*1.7+3.),.5,dn(g*1.7+15.))-.5)*.55);float st=N.y+(a-.5)*.34+(b-.5)*.12;float snow=smoothstep(.6,.72,st+smoothstep(150.,600.,p.y)*.05);float lt=max(dot(M,l),0.);
    vec3 rock=mix(vec3(.2,.24,.33),vec3(.42,.42,.47),a)*(.55+.9*lt),sn=mix(vec3(.52,.67,.9),vec3(1.05,1.,.94),smoothstep(.04,.62,lt));
    float fo=smoothstep(190.,60.,p.y+(b-.5)*150.+(a-.5)*50.);vec3 c=mix(rock,sn,snow);c=mix(c,mix(vec3(.07,.14,.17),vec3(.3,.42,.5),a)*(.6+.6*lt),fo*.86);
-   float r=length(p.xz);c=mix(c,vec3(.6,.77,.93),smoothstep(500.,3000.,r)*.5+smoothstep(150.,-10.,p.y)*.5);c=mix(c,vec3(.72,.84,.95),smoothstep(20.,-160.,p.y));gl_FragColor=vec4(c,1.);
+   float r=length(p.xz);c=mix(c,vec3(.6,.77,.93),smoothstep(500.,3000.,r)*.5+smoothstep(150.,-10.,p.y)*.5);c=mix(c,vec3(.72,.84,.95),smoothstep(20.,-160.,p.y));c=mix(c,nb.rgb,nb.a);gl_FragColor=vec4(c,1.);
    #include <encodings_fragment>
 }`}));m.frustumCulled=false;m.renderOrder=-7;return peaksG=m}
 function sky(w){const top='#1c5fb6',mid='#93c8f0',bot='#dcecf8',sd=[-.5,.36,-.7];w.sd=new V3(...sd).normalize();

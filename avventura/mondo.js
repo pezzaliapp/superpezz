@@ -36,7 +36,9 @@ function mare(w,C){
   const isl=[...w.isl.map(q=>new THREE.Vector4(q.x,q.z,q.r,q.h)),...Array(8).fill(0).map(()=>new THREE.Vector4(1e6,1e6,1,0))].slice(0,8);
   w.gu=[0,1,2].map(()=>new THREE.Vector4(1e6,1e6,1,0));
   const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.16,metalness:0});m.envMapIntensity=1.05;
-  m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uT,wv:{value:w.wv.map(v=>new THREE.Vector4(...v))},isl:{value:isl},gu:{value:w.gu},cd:{value:lin(C.fondo)},cs:{value:lin(C.basso)},am:{value:w.wv.reduce((a,v)=>a+v[2],0)}});
+  // tenuti da parte: il maltempo cambia colore dell'acqua e altezza delle onde
+  w.swv=w.wv.map(v=>new THREE.Vector4(...v));w.sam={value:w.wv.reduce((a,v)=>a+v[2],0)};w.acqua=[{value:lin(C.fondo)},{value:lin(C.basso)}];
+  m.onBeforeCompile=q=>{Object.assign(q.uniforms,{uT,wv:{value:w.swv},isl:{value:isl},gu:{value:w.gu},cd:w.acqua[0],cs:w.acqua[1],am:w.sam});
     q.vertexShader='uniform float uT;uniform vec4 wv[4];varying vec3 vW;varying vec2 vG;\n'+q.vertexShader.replace('#include <begin_vertex>',`vec3 transformed=position;vec2 wp=position.xz+modelMatrix[3].xz;float ds=length(position.xz);vG=vec2(0.);
      for(int i=0;i<4;i++){float f=wv[i].z*(1.-smoothstep(140.,620.,ds));float a=wv[i].x*wp.x+wv[i].y*wp.y+wv[i].w*uT;transformed.y+=sin(a)*f;vG+=cos(a)*f*wv[i].xy;}vW=vec3(wp.x,transformed.y,wp.y);`);
     q.fragmentShader='uniform float uT,am;uniform vec4 isl[8];uniform vec4 gu[3];uniform vec3 cd,cs;varying vec3 vW;varying vec2 vG;float gF,rF,sF;\n'+DN.replace('varying vec3 vDp;','')+`
@@ -54,7 +56,7 @@ function mare(w,C){
 
 // ================= cielo e colline lontane =================
 function cielo(w,C){for(const q of w.isl){q.sd??=rnd()*50;q.f??=2.6/q.r}w.sd=new V3(...C.sd).normalize();
-  const m=new THREE.Mesh(new THREE.SphereGeometry(4600,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:{a:{value:lin(C.top)},b:{value:lin(C.mid)},c:{value:lin(C.bot)},s:{value:lin(C.sun)},d:{value:w.sd.clone()}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform vec3 a,b,c,s,d;varying vec3 v;void main(){vec3 q=normalize(v);float h=q.y;vec3 k=h>0.?mix(b,a,pow(h,.55)):mix(b,c,min(1.,-h*3.));float e=max(dot(q,d),0.);k+=s*(pow(e,1100.)*3.+pow(e,60.)*.4+pow(e,7.)*.2);gl_FragColor=vec4(k,1.);
+  const m=new THREE.Mesh(new THREE.SphereGeometry(4600,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,uniforms:{a:{value:lin(C.top)},b:{value:lin(C.mid)},c:{value:lin(C.bot)},s:{value:lin(C.sun)},d:{value:w.sd.clone()},nb:{value:0}},vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`uniform vec3 a,b,c,s,d;uniform float nb;varying vec3 v;void main(){vec3 q=normalize(v);float h=q.y>0.?max(0.,q.y-nb)/(1.-nb):q.y;vec3 k=h>0.?mix(b,a,pow(h,nb>0.?.8:.55)):mix(b,c,min(1.,-h*3.));float e=max(dot(q,d),0.);k+=s*(pow(e,1100.)*3.+pow(e,60.)*.4+pow(e,7.)*.2);gl_FragColor=vec4(k,1.);
   #include <encodings_fragment>
 }`}));m.renderOrder=-10;w.s.add(m);w.dome=m;w.s.fog=new THREE.Fog(lin(C.fog),220,2300);skyVeil(w,...C.vel);
   const real=w.dome;w.dome=new THREE.Mesh(new THREE.SphereGeometry(900,32,20),real.material);skyLight(w,LOOK[w.id]);w.dome=real;
