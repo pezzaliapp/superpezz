@@ -27,11 +27,11 @@ function dress1(m,amt){m.onBeforeCompile=s=>{s.uniforms.dA={value:amt};
 
 // ---- luce ambiente presa dal cielo del mondo ----
 let pmrem;
-function skyLight(w,L){pmrem??=new THREE.PMREMGenerator(R);const s=new THREE.Scene();
+function skyLight(w,L){if(L.amb){w.s.environment=L.amb;return}pmrem??=new THREE.PMREMGenerator(R);const s=new THREE.Scene();
   if(w.dome){const d=new THREE.Mesh(w.dome.geometry,w.dome.material);d.scale.setScalar(.1);s.add(d)}
   else{const[a,b,c]=L.sky.map(h=>new THREE.Color(h).convertSRGBToLinear());s.add(new THREE.Mesh(new THREE.SphereGeometry(80,24,16),new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{a:{value:a},b:{value:b},c:{value:c}},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b,c;varying vec3 v;void main(){float h=normalize(v).y;gl_FragColor=vec4(h>0.?mix(b,a,pow(h,.55)):mix(b,c,min(1.,-h*2.)),1.);}'})));
     for(const[h,an]of L.spots){const m=new THREE.Mesh(new THREE.SphereGeometry(9,12,8),new THREE.MeshBasicMaterial({color:new THREE.Color(h).convertSRGBToLinear().multiplyScalar(5),toneMapped:false}));m.position.set(Math.cos(an)*55,16,Math.sin(an)*55);s.add(m)}}
-  const t=pmrem.fromScene(s,.03,.1,400);w.s.environment=t.texture}
+  const t=pmrem.fromScene(s,.03,.1,400);w.s.environment=L.amb=t.texture;if(!w.dome)for(const m of s.children){m.geometry.dispose();m.material.dispose()}}
 
 // ---- via lattea per la Luna ----
 function galaxy(w){const m=new THREE.Mesh(new THREE.SphereGeometry(850,32,20),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,toneMapped:false,vertexShader:'varying vec3 v;void main(){v=position/850.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:DN.replace('varying vec3 vDp;','')+`varying vec3 v;void main(){vec3 d=normalize(v);float b=dot(d,normalize(vec3(.45,.72,.35)));vec3 q=d*5.;float f=dn(q)*.5+dn(q*2.3)*.28+dn(q*5.1)*.14+dn(q*11.)*.08;float k=exp(-b*b*16.)*smoothstep(.26,.8,f);float dust=smoothstep(.42,.66,dn(q*1.7+4.)*.6+dn(q*4.3)*.4)*exp(-b*b*70.);
