@@ -53,7 +53,7 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   // due luci che seguono la zona
   w.l1=new THREE.PointLight(lin('#ffd9a0'),0,24,1.6);w.l2=new THREE.PointLight(lin('#ff5a3a'),1.4,16,1.8);w.l2.position.set(0,7,9);S.add(w.l1,w.l2);
   const solid=(k,c,x,y,z,sx,sy,sz,o={})=>{p.b(k,c,x,y,z,sx,sy,sz);return box(w,x,z,sx,sz,y+sy,sy,o)};
-  const cosa=(o)=>{const s=spr(0xffcf5a,.9,.55);s.position.set(o.sx??o.x,(o.y||0)+(o.h||2.6),o.sz??o.z);S.add(s);o.s=s;w.cose.push(o);return o};w.cosa=cosa;
+  const cosa=(o)=>{w.cose.push(o);return o};w.cosa=cosa;
 
   // ================= zona 1: il quadro elettrico =================
   const banco=(x,z,ry,l=4)=>{const s=ry?[1.1,l]:[l,1.1];solid('op','#a5713c',x,1.05,z,s[0],.14,s[1]);box(w,x,z,s[0],s[1],1.05,1.05);const a=ry?[0,l/2-.35]:[l/2-.35,0];for(const q of[-1,1])p.b('me','#c9342b',x+a[0]*q,0,z+a[1]*q,ry?.95:.6,1.05,ry?.6:.95);for(let i=0;i<3;i++)p.b('me','#8f2019',x+a[0]*0+(ry?.44:-.5+i*.5),.2+i*.27,z+(ry?0:.44),ry?.05:.4,.2,ry?.9:.05)};
@@ -67,10 +67,10 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   // quadro
   p.b('me','#33435e',-XW+.2,1.1,11.6,.4,3.7,7.4);p.b('me','#ffc62b',-XW+.22,4.8,11.6,.42,.12,7.6);segno(S,[['Quadro elettrico','#12264d']],-XW+.43,4.35,11.6,Math.PI/2,4.6,.62,{bg:'#ffc62b'});
   w.leve=[['Ponte','#2f86d8'],['Porta','#d8342c'],['Luci','#ffc62b'],['Compressore','#2aa36b']].map(([n,c],i)=>{const z=14.4-i*1.87,g=new THREE.Group(),q=pezzi();q.b('me','#e8eef6',0,-.06,0,.1,.12,.12);q.b('me',c,.02,0,0,.16,1,.2);q.put('lu',new THREE.SphereGeometry(.18,16,12),c,.02,1.05,0);q.fine(g);g.position.set(-XW+.62,2.1,z);g.rotation.z=-2.2;S.add(g);p.b('me','#1a2439',-XW+.42,1.45,z,.1,1.6,1.25);
-    segno(S,[n],-XW+.48,3.55,z,Math.PI/2,1.66,.52,{luce:.5});const sp=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),new THREE.MeshBasicMaterial({color:0x5a1512}));sp.position.set(-XW+.5,2.9,z+.0);S.add(sp);const o={n,g,sp,su:0,a:-2.2};o.c=cosa({x:-XW+1.3,z,r:1.15,h:3.9,sx:-XW+.7,t:()=>'Alza '+n,on:()=>!w.luceT&&!o.su,f:()=>leva(w,o)});return o});
+    segno(S,[n],-XW+.48,3.55,z,Math.PI/2,1.66,.52,{luce:.5});const sp=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),new THREE.MeshBasicMaterial({color:0x5a1512}));sp.position.set(-XW+.5,2.9,z+.0);S.add(sp);const o={n,g,sp,su:0,a:-2.2};o.c=cosa({x:-XW+1.3,z,r:1.15,h:3.9,sx:-XW+.7,on:()=>!w.luceT&&!o.su,f:()=>leva(w,o)});return o});
   // lavagna
-  p.b('op','#8a5a2c',XW-.12,1.5,12,.14,3.5,6.1);segno(S,[['Se manca la corrente','#ffd75a',.66],['Le luci per prime.','#fff',.56],['Il ponte va ad aria: prima serve il compressore.','#fff',.56],['La porta sempre per ultima.','#fff',.56]],XW-.21,3.25,12,-Math.PI/2,5.7,3.1,{bg:'#1d4636',luce:.55});
-  cosa({x:XW-1.4,z:12,r:2.6,h:5.3,sx:XW-.5,t:()=>'Leggi la lavagna',on:()=>!w.luceT,f:()=>{w.letta=1;nota('Se manca la corrente','Le luci per prime.\nIl ponte va ad aria: prima serve il compressore.\nLa porta sempre per ultima.')}});
+  p.b('op','#8a5a2c',XW-.12,1.5,12,.14,3.5,4.3);segno(S,[['Prima si vede,','#ffd75a',.6],['poi si soffia,','#fff',.6],['poi si sale,','#fff',.6],['infine si esce.','#fff',.6]],XW-.21,3.25,12,-Math.PI/2,3.9,3.1,{bg:'#1d4636',luce:.55});
+  cosa({x:XW-1.4,z:12,r:2.6,h:5.3,sx:XW-.5,on:()=>!w.luceT,f:()=>leggi(XW-.21,3.25,12,-1,0,3.9,3.1)});
   // cancello
   w.can1=saracinesca(w,0,6,7,5);
 
@@ -84,13 +84,13 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   w.tick.push((t,dt)=>{for(const q of w.ponti){const y=w.YP[q.liv],v=cl(y-q.y,-dt*1.9,dt*1.9);q.y+=v;q.p.dy=v;q.p.top=q.y;q.p.bot=q.y-.5;q.g.position.y=q.y;const h=q.y-.5,b=3.4,a=Math.atan2(h,b),L=Math.hypot(h,b);for(const m of q.fo){m.position.set(7+m.X,h/2+.1,q.z);m.rotation.x=a*m.v;m.scale.z=L}}});
   // comandi dei ponti
   solid('me','#33435e',2.6,0,-4.2,.9,1.15,6);p.put('me',new THREE.BoxGeometry(.9,.1,6),'#ffc62b',2.5,1.24,-4.2,0,0,.28);w.tasti=[['Muovi 1 e 2',[0,1],'#2f86d8','1+2'],['Muovi 2 e 3',[1,2],'#2aa36b','2+3'],['Muovi solo 3',[2],'#d8342c','3']].map(([t,l,c,n],i)=>{const z=-2.2-i*2,m=new THREE.Mesh(new THREE.CylinderGeometry(.27,.3,.16,24),new THREE.MeshStandardMaterial({color:lin(c),emissive:lin(c),emissiveIntensity:.5,roughness:.3}));m.position.set(2.35,1.36,z);m.rotation.z=.28;S.add(m);segno(S,[n],2.14,.62,z,-Math.PI/2,1.3,.6,{luce:.6});
-    return cosa({x:1.5,z,r:1.0,h:2.3,sx:2.4,t:()=>t,on:()=>w.luceT,f:()=>{if(w.ponti.some(q=>Math.abs(q.y-w.YP[q.liv])>.05))return;for(const k of l)w.ponti[k].liv=(w.ponti[k].liv+1)%3;m.position.y=1.3;setTimeout(()=>m.position.y=1.36,220);sfx('ponte');if(w.ponti.every((q,k)=>q.liv===k)){w.scala=1;setTimeout(()=>{toast('Hai fatto una scala!','Salta sul ponte 1 e sali');meta()},900)}else if(w.scala){w.scala=0;meta()}}})});
+    return cosa({x:1.5,z,r:1.0,h:2.3,sx:2.4,on:()=>w.luceT,f:()=>{if(w.ponti.some(q=>Math.abs(q.y-w.YP[q.liv])>.05))return;for(const k of l)w.ponti[k].liv=(w.ponti[k].liv+1)%3;m.position.y=1.3;setTimeout(()=>m.position.y=1.36,220);sfx('ponte');if(w.ponti.every((q,k)=>q.liv===k)){w.scala=1;setTimeout(()=>{},900)}else if(w.scala){w.scala=0}}})});
   // scheda di lavoro e gomma vecchia
-  banco(-11.9,-2,1,4);p.b('op','#f7f2e4',-11.8,1.2,-2,.5,.03,.7);segno(S,[['Lavoro di oggi','#c9342b',.6],['Auto bianca: manca una ruota','#12264d',.5],['Larghezza 205','#12264d',.6],['Cerchio R16','#12264d',.6]],-XW+.16,3.1,-2,Math.PI/2,3.6,2.2,{bg:'#f7f2e4',luce:.3});
-  cosa({x:-10.6,z:-2,r:1.9,h:4.6,sx:-12.4,t:()=>'Leggi la scheda',on:()=>w.luceT&&!w.scelta,f:()=>{w.ind1=1;nota('Lavoro di oggi','Auto bianca: manca una ruota.\nLarghezza 205, cerchio R16.\nIl fianco è scritto sulla gomma vecchia.');meta()}});
+  banco(-11.9,-2,1,4);p.b('op','#f7f2e4',-11.8,1.2,-2,.5,.03,.7);segno(S,[['Auto bianca','#c9342b',.5],['205 / ? ?','#12264d',.62],['R16','#12264d',.62]],-XW+.16,3.1,-2,Math.PI/2,3.6,2.2,{bg:'#f7f2e4',luce:.3});
+  cosa({x:-10.6,z:-2,r:1.9,h:4.6,sx:-12.4,on:()=>w.luceT&&!w.scelta,f:()=>leggi(-XW+.16,3.1,-2,1,0,3.6,2.2)});
   // smontagomme con la gomma vecchia
   p.b('me','#c9342b',-9.6,0,-9,1.7,1.0,1.7);p.c('me','#3a4760',-9.6,1.08,-9,.72,.16);p.b('me','#c9342b',-10.7,0,-9,.5,3,.6);p.b('me','#dbe3ee',-10.1,2.8,-9,1.5,.18,.24);p.b('me','#dbe3ee',-9.45,1.9,-9,.14,1,.14);box(w,-9.8,-9,2.2,1.9,1.1,1.1);const vg=gomma();vg.rotation.x=Math.PI/2;vg.position.set(-9.6,1.4,-9);S.add(vg);
-  segno(S,[['Fianco 55','#ffc62b']],-9.6,.55,-8.12,0,1.5,.5,{luce:.6});cosa({x:-9.2,z:-7.2,r:1.5,h:3,sz:-8.6,t:()=>'Guarda la gomma vecchia',on:()=>w.luceT&&!w.scelta,f:()=>{w.ind2=1;nota('Gomma vecchia','È consumata, ma si legge ancora:\nfianco 55.');meta()}});
+  segno(S,[['55','#ffc62b',.8]],-9.6,.55,-8.12,0,1.5,.5,{luce:.6});cosa({x:-9.2,z:-7.2,r:1.5,h:3,sz:-8.6,on:()=>w.luceT&&!w.scelta,f:()=>leggi(-9.6,.8,-8.12,0,1,2.2,1.6)});
   // compressore, scaffale, bidoni
   p.c('me','#2aa36b',-10.6,1.15,-15.5,.85,3.4,0,Math.PI/2);for(const a of[-1,1]){p.put('me',new THREE.SphereGeometry(.85,20,14),'#2aa36b',-10.6+a*1.7,1.15,-15.5);p.b('me','#22304a',-10.6+a*1.1,0,-15.5,.3,.5,1.3)}p.b('me','#55617a',-10.9,1.9,-15.5,1.3,.8,.9);p.c('op','#181a20',-9.7,2.4,-15,.5,.14,Math.PI/2);box(w,-10.6,-15.5,4.8,1.8,2.3,2.3);segno(S,['Compressore'],-10.6,1.15,-14.62,0,1.8,.44,{luce:.5});
   for(const[x,z,n]of[[-11.6,-11.6,4],[-5.9,-18.4,3],[-4.1,3.6,2],[11.9,4.2,4]]){pila(p,x,z,n);cyl(w,x,z,.82,n*.48+.02,n*.48+.02)}
@@ -104,7 +104,7 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   ferro(8,6.5,-16,10,7.4);ring(3.05,6.5,-16,0,7.4);ring(4,6.5,-12.35,1.9,0);ring(11,6.5,-12.35,4,0);for(const[x,z]of[[3.4,-12.8],[3.4,-19.2],[12.4,-12.8]]){p.b('me','#47576f',x,0,z,.3,6.2,.3);box(w,x,z,.3,.3,6.2,6.2)}
   // rastrelliera con quattro misure
   p.b('me','#1b57a8',12.3,6.5,-15.9,1.1,.2,6.9);for(let i=0;i<5;i++)p.b('me','#1b57a8',12.4,6.5,-12.65-i*1.62,.8,2.2,.1);box(w,12.35,-15.9,1.3,6.9,8.7,2.2);
-  w.gom=['195/55 R16','205/60 R16','205/55 R16','205/55 R17'].map((n,i)=>{const z=-13.45-i*1.62,g=gomma();g.scale.setScalar(.72);g.rotation.y=Math.PI/2;g.position.set(12.1,7.4,z);S.add(g);segno(S,[[n,'#12264d']],11.62,8.55,z,-Math.PI/2,1.42,.42,{bg:'#ffc62b',luce:.5});const o={n,g,z};o.c=cosa({x:11,y:6.5,z,r:.95,h:2.5,sx:11.5,t:()=>'Prendi '+n,on:()=>!w.scelta,f:()=>scegli(w,o,n==='205/55 R16')});return o});
+  w.gom=['195/55 R16','205/60 R16','205/55 R16','205/55 R17'].map((n,i)=>{const z=-13.45-i*1.62,g=gomma();g.scale.setScalar(.72);g.rotation.y=Math.PI/2;g.position.set(12.1,7.4,z);S.add(g);segno(S,[[n,'#12264d']],11.62,8.55,z,-Math.PI/2,1.42,.42,{bg:'#ffc62b',luce:.5});const o={n,g,z};o.c=cosa({x:11,y:6.5,z,r:.95,h:2.5,sx:11.5,on:()=>!w.scelta,f:()=>scegli(w,o,n==='205/55 R16')});return o});
   // grata dell'apertura
   w.can2=saracinesca(w,8.25,-20,9.5,4.7,5.9);
 
@@ -118,18 +118,18 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   ferro(-9.9,6.5,-27.4,6,7);ring(-9.9,6.5,-30.85,6,0);ring(-6.95,6.5,-29.3,0,3);for(const[x,z]of[[-7.2,-24.2],[-7.2,-30.6]]){p.b('me','#47576f',x,0,z,.3,6.2,.3);box(w,x,z,.3,.3,6.2,6.2)}
   sbuffo(w,-10,6.5,-26.3,2.9,1.2,1,'#1b57a8');
   {const g=new THREE.Group(),q=pezzi();q.b('me','#d8342c',.02,0,0,.2,1.15,.24);q.put('lu',new THREE.SphereGeometry(.22,16,12),'#ffc62b',.02,1.2,0);q.fine(g);g.position.set(-XW+.6,7.7,-29.2);g.rotation.z=-2.2;S.add(g);p.b('me','#33435e',-XW+.2,7,-29.2,.4,2.3,1.9);segno(S,[['Portone','#12264d']],-XW+.43,9.15,-29.2,Math.PI/2,1.9,.55,{bg:'#ffc62b'});w.lp={g,a:-2.2};
-    cosa({x:-XW+1.4,y:6.5,z:-29.2,r:1.5,h:3.3,sx:-XW+.7,t:()=>w.pronta?'Apri il portone':'Prima la ruota',on:()=>!w.albaT,f:()=>{if(!w.pronta){nota('Il portone aspetta','L\'auto bianca ha ancora una ruota in meno.\nPrima equilibra la gomma.');return}w.lp.a=-.5;sfx('leva');setTimeout(()=>{w.albaT=1;w.can3.su=1;sfx('saracinesca');ripresa([4.8,3.4,-29.5],[0,2.4,-44],3.6);setTimeout(()=>{toast('È mattina!','Esci dal portone');meta()},1500)},420)}})}
+    cosa({x:-XW+1.4,y:6.5,z:-29.2,r:1.5,h:3.3,sx:-XW+.7,on:()=>!w.albaT,f:()=>{if(!w.pronta){sfx('no');return}w.lp.a=-.5;sfx('leva');setTimeout(()=>{w.albaT=1;w.can3.su=1;sfx('saracinesca');ripresa([4.8,3.4,-29.5],[0,2.4,-44],3.6);},420)}})}
   // equilibratrice
   p.b('me','#1b57a8',-2.6,0,-33.4,2.6,1.25,1.5);p.b('me','#dbe3ee',-2.6,1.25,-33.4,2.7,.12,1.6);p.b('me','#33435e',-3.4,1.3,-33.8,.3,2.3,.3);p.c('me','#dbe3ee',-2.1,1.9,-33.4,.1,1.5,Math.PI/2);p.b('me','#1b57a8',-2.1,1.3,-33.9,.6,.9,.5);box(w,-2.6,-33.4,2.7,1.6,1.4,1.4);
   {const qx=-2.6,qy=4.2,qz=-33.6;p.b('me','#1a2439',qx,2.95,qz,2.7,2.5,.2);p.b('me','#33435e',-3.4,2.4,qz,.3,1,.3);const di=new THREE.Mesh(new THREE.PlaneGeometry(2.5,2.3),new THREE.MeshBasicMaterial({map:ctex(500,460,g=>{g.fillStyle='#0e1a30';g.fillRect(0,0,500,460);g.lineWidth=44;g.strokeStyle='#2c3f5e';g.beginPath();g.arc(250,235,160,0,7);g.stroke();g.strokeStyle='#35c46a';g.beginPath();g.arc(250,235,160,-Math.PI/2-.45,-Math.PI/2+.45);g.stroke();g.fillStyle='#eaf4ff';g.beginPath();g.arc(250,235,26,0,7);g.fill()})}));di.position.set(qx,qy,qz+.12);S.add(di);const la=new THREE.Group(),f=new THREE.Mesh(new THREE.CircleGeometry(.17,24),new THREE.MeshBasicMaterial({color:0xff4a35}));f.position.y=.8;const as=new THREE.Mesh(new THREE.PlaneGeometry(.07,.7),new THREE.MeshBasicMaterial({color:0xff4a35}));as.position.y=.38;la.add(f,as);la.position.set(qx,qy-.025,qz+.15);S.add(la);w.lanc=la}
-  segno(S,['Equilibratrice'],-2.6,.66,-32.63,0,2.2,.5,{luce:.5});w.eq={a:0,v:0,n:0};cosa({x:-2.6,z:-31.7,r:1.7,h:5.9,sz:-33.4,t:()=>w.eq.v?'Ferma!':'Fai girare la ruota',on:()=>w.arr&&!w.pronta,f:()=>equil(w)});
+  segno(S,['Equilibratrice'],-2.6,.66,-32.63,0,2.2,.5,{luce:.5});w.eq={a:0,v:0,n:0};cosa({x:-2.6,z:-31.7,r:1.7,h:5.9,sz:-33.4,on:()=>w.arr&&!w.pronta,f:()=>equil(w)});
   w.tick.push((t,dt)=>{const e=w.eq;e.a+=e.v*dt;w.lanc.rotation.z=-e.a;if(w.ruota&&w.arr&&!w.pronta)w.ruota.rotation.z=-e.a});
   // l'auto bianca
   const au=auto('#f2f5f9',1);au.position.set(0,0,-39);S.add(au);w.au=au;box(w,0,-39,2.1,4.8,1.35,1.35);box(w,0,-38.8,1.9,2.2,2.05,.8);p.b('me','#d8342c',.95,0,-40.45,.5,.42,.5);
   const ar=auto('#c9342b');ar.position.set(9.6,0,-39.2);ar.rotation.y=.25;S.add(ar);box(w,9.6,-39.2,2.6,5,1.35,1.35);box(w,9.6,-39,2.1,2.4,2.05,.8);
   for(const[x,z,n]of[[-11.7,-42.4,5],[-10,-42.7,3],[-11.8,-34.6,2],[11.7,-35.6,1]]){pila(p,x,z,n);cyl(w,x,z,.82,n*.48+.02,n*.48+.02)}banco(-12,-38.4,1,4);
   // passaggio di servizio per tornare indietro
-  w.can4=saracinesca(w,-5,-20,2,4.2);cosa({x:-5,z:-21.4,r:1.5,h:3.2,sz:-20.6,t:()=>'Apri il passaggio',on:()=>w.can2.su&&!w.can4.su,f:()=>{w.can4.su=1;sfx('saracinesca')}});
+  w.can4=saracinesca(w,-5,-20,2,4.2);cosa({x:-5,z:-21.4,r:1.5,h:3.2,sz:-20.6,on:()=>w.can2.su&&!w.can4.su,f:()=>{w.can4.su=1;sfx('saracinesca')}});
   // portone e alba
   w.can3=saracinesca(w,0,-44.3,10,6);const al=new THREE.Mesh(new THREE.PlaneGeometry(70,34),new THREE.MeshBasicMaterial({fog:false,toneMapped:false,map:ctex(512,256,(g,a,b)=>{const q=g.createLinearGradient(0,0,0,b);q.addColorStop(0,'#5b9be0');q.addColorStop(.45,'#ffd9a0');q.addColorStop(.62,'#ffb45e');q.addColorStop(1,'#e58a4a');g.fillStyle=q;g.fillRect(0,0,a,b);const s=g.createRadialGradient(256,150,4,256,150,90);s.addColorStop(0,'#fffbe6');s.addColorStop(.25,'#fff0b8');s.addColorStop(1,'#ffe0a000');g.fillStyle=s;g.fillRect(0,0,a,b);g.fillStyle='#4c5b78';g.beginPath();g.moveTo(0,190);for(let x=0;x<=512;x+=32)g.lineTo(x,178-Math.sin(x*.021)*16-Math.sin(x*.05)*7);g.lineTo(512,256);g.lineTo(0,256);g.fill()})}));al.position.set(0,6,-66);S.add(al);const pi=new THREE.Mesh(new THREE.PlaneGeometry(60,22).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:lin('#a98f73'),roughness:.9}));pi.position.set(0,-.02,-55.6);pi.receiveShadow=true;S.add(pi);
 
@@ -142,8 +142,7 @@ function mkOfficina(){const S=new THREE.Scene(),w={id:'officina',s:S,pr:[],tick:
   const cN=S.background.clone(),cF=S.fog.color.clone(),cA=lin('#c9b39a');const amb=[MAT.op,MAT.me,MAT.lu,mm,fl.material];
   w.agg=dt=>{w.luce=mix(w.luce,w.luceT,Math.min(1,dt*1.6));w.alba=mix(w.alba,w.albaT,Math.min(1,dt*1.1));const l=w.luce,a=w.alba;he.intensity=.3+l*.52+a*.15;d.intensity=.5+l*.55+a*.25;d.color.setRGB(mix(.5,1,l),mix(.66,.93,l),mix(1,.8,l));w.exp=.9+l*.1;S.environment&&(amb.forEach(m=>m.envMapIntensity=LOOK.officina.env*(.35+l*.65)));nM.color.setRGB(.05+l*1.3,.07+l*1.22,.11+l*1.02);w.l1.intensity=l*1.1;w.l1.position.set(P.p.x*.5,8.5,P.p.z-3);w.l2.intensity=(1-l)*(1+.5*Math.sin(time*3));fin.color.setRGB(mix(.16,1,a),mix(.27,.72,a),mix(.55,.42,a));w.tint=l>.5?'#ffffff':'#e6ecfb';
     S.background.copy(cN).lerp(cA,a);S.fog.color.copy(cF).lerp(cA,a*.6);
-    for(const o of w.leve)o.g.rotation.z+=(o.a-o.g.rotation.z)*Math.min(1,dt*9);w.lp.g.rotation.z+=(w.lp.a-w.lp.g.rotation.z)*Math.min(1,dt*9);
-    for(const o of w.cose){if(o.mimi){o.s.visible=false;continue}const on=!!o.on();o.s.visible=on;if(on){const k=o===vicino?1.35:1;o.s.scale.setScalar(k*(.8+.14*Math.sin(time*3.4)));o.s.material.opacity=o===vicino?.95:.5}}};
+    for(const o of w.leve)o.g.rotation.z+=(o.a-o.g.rotation.z)*Math.min(1,dt*9);w.lp.g.rotation.z+=(w.lp.a-w.lp.g.rotation.z)*Math.min(1,dt*9);};
   return w}
 
 function saracinesca(w,x,z,l,h,y0=0){const g=new THREE.Group(),q=pezzi(),n=Math.round(h/.34);for(let i=0;i<n;i++)q.b('me',i%2?'#7f8da3':'#95a3b8',0,i*h/n,0,l,h/n-.03,.14+(i%2)*.05);q.b('me','#6f7d92',0,0,0,l,h,.06);q.b('op','#ffc62b',0,0,0,l,.22,.26);q.fine(g);g.position.set(x,y0,z);w.s.add(g);const c=box(w,x,z,l,.5,y0+h,h,{cam:1}),o={g,c,su:0,k:0};w.tick.push((t,dt)=>{if(o.su&&o.k<1){o.k=Math.min(1,o.k+dt/2.1);g.scale.y=Math.max(.04,1-o.k);g.position.y=y0+h*(1-g.scale.y);c.bot=y0+h*o.k;if(o.k>=1)w.pr.splice(w.pr.indexOf(c),1)}});return o}

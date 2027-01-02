@@ -125,13 +125,12 @@ return{crea,OS,IX}})();
 // ================= Mimi nell'officina: segue, salta, si siede e mostra la strada =================
 let M3=null;const SCALA=1.12;
 function miao(w){M3??=MIMI.crea();const G=M3.G,wr=a=>Math.atan2(Math.sin(a),Math.cos(a));G.scale.setScalar(SCALA);w.s.add(G);
-  const m=w.gatto={x:2.1,y:.36,z:11.4,h:2.6,v:0,cr:[],arco:null,gp:null,fermo:9,modo:'posa',lont:0,ck:0,cocc:0,guida:null};let n={};
+  const m=w.gatto={x:2.1,y:.36,z:11.4,h:2.6,v:0,cr:[],arco:null,gp:null,fermo:9,modo:'posa',lont:0,ck:0,cocc:0};let n={};
   const pos=c=>c.rel?[c.rel.x+c.ox,c.rel.top,c.rel.z+c.oz]:[c.x,c.y,c.z];
   const libero=(ax,az,bx,bz,y)=>{const d=Math.hypot(bx-ax,bz-az),k=Math.max(1,Math.ceil(d/.28));for(let i=1;i<=k;i++){const x=ax+(bx-ax)*i/k,z=az+(bz-az)*i/k;if(Math.abs(ground(x,z,y,.05)[0]-y)>.25)return false;for(const p of w.pr){if(p.top<y+.35||p.bot>y+.8)continue;if(p.k===0?Math.abs(x-p.x)<p.hx+.3&&Math.abs(z-p.z)<p.hz+.3:Math.hypot(x-p.x,z-p.z)<p.r+.3)return false}}return true};m.libero=libero;
   const balza=(c)=>{const[x,y,z]=pos(c),d=Math.hypot(x-m.x,z-m.z);m.arco={a:[m.x,m.y,m.z],c,t:0,T:.34+d*.07+Math.abs(y-m.y)*.07,su:Math.max(.3,d*.16)+Math.max(0,y-m.y)*.15};m.gp=null};
   // posto accanto a cio' che conviene guardare
-  const meta_=()=>{let g=!w.luceT&&!w.letta?[11.6,12]:w.freccia;if(!g||Math.hypot(g[0]-P.p.x,g[1]-P.p.z)>12||Math.hypot(g[0]-P.p.x,g[1]-P.p.z)<2.4)return null;const a=Math.atan2(P.p.x-g[0],P.p.z-g[1]);for(const[k,r]of[[.9,1.5],[-.9,1.5],[.5,2.2],[-.5,2.2],[0,2.6]]){const x=g[0]+Math.sin(a+k)*r,z=g[1]+Math.cos(a+k)*r;if(libero(m.x,m.z,x,z,m.y))return{x,z,g}}return null};
-  const o=w.cosa({x:m.x,y:0,z:m.z,r:2.1,h:0,mimi:1,t:()=>'Chiedi a Mimi',on:()=>state==='play'&&!m.arco&&Math.hypot(P.v.x,P.v.z)<1.2,f:()=>{sfx('purr');m.cocc=1.5;burst(m.x,m.y+1.05,m.z,['#ff6b8e','#ffd0dc'],4,1.2);const q=w.dice?w.dice():!w.luceT?0:!w.scelta?(P.p.y>5.5?2:1):!w.pronta?3:!w.albaT?4:5,D=(w.dicono||MIMI_DICE)[q];n[q]??=0;nota('Mimi',D[Math.min(n[q]++,D.length-1)])}});
+  const o=w.cosa({x:m.x,y:0,z:m.z,r:2.1,h:0,mimi:1,on:()=>state==='play'&&!m.arco&&Math.hypot(P.v.x,P.v.z)<1.2,f:()=>{sfx('purr');m.cocc=1.5;burst(m.x,m.y+1.05,m.z,['#ff6b8e','#ffd0dc'],4,1.2);}});
   w.tick.push((t,dt)=>{dt=dt||0;const gioca_=state==='play',dx=P.p.x-m.x,dz=P.p.z-m.z,dp=Math.hypot(dx,dz);let vx=0,vz=0,giro=0;
     // ricordo la strada fatta da SuperPezz
     if(gioca_&&P.on){const u=m.cr.at(-1),q=u?pos(u):[1e9,0,0];if(Math.hypot(q[0]-P.p.x,q[2]-P.p.z)>.45||Math.abs(q[1]-P.p.y)>.4){const r=P.gp&&P.gp.dx!==undefined?P.gp:null;m.cr.push({x:P.p.x,y:P.p.y,z:P.p.z,rel:r,ox:r?P.p.x-r.x:0,oz:r?P.p.z-r.z:0});if(m.cr.length>400)m.cr.shift()}}
@@ -139,8 +138,6 @@ function miao(w){M3??=MIMI.crea();const G=M3.G,wr=a=>Math.atan2(Math.sin(a),Math
     if(m.arco){const a=m.arco,[x,y,z]=pos(a.c);a.t=Math.min(1,a.t+dt/a.T);const k=a.t,y0=m.y;m.x=a.a[0]+(x-a.a[0])*k;m.z=a.a[2]+(z-a.a[2])*k;m.y=a.a[1]+(y-a.a[1])*k+a.su*4*k*(1-k);m.vy=dt?(m.y-y0)/dt:0;const h=Math.atan2(x-a.a[0],z-a.a[2]);m.h+=wr(h-m.h)*Math.min(1,dt*14);m.v=4.6;m.fermo=0;if(k>=1){m.arco=null;m.gp=ground(m.x,m.z,m.y,.1)[1];m.v=2.5}}
     else if(gioca_){let T=null,R=0;
       if(m.modo==='posa'){if(dp>3.6&&m.fermo>.2||Math.abs(P.p.y-m.y)>1)m.modo='segue'}
-      if(m.modo==='guida'){if(!m.guida||dp>6.5||Math.abs(P.p.y-m.y)>1){m.modo='segue';m.guida=null}else{const d=Math.hypot(m.guida.x-m.x,m.guida.z-m.z);if(d<.2){m.modo='mostra'}else{T=[m.guida.x,m.guida.z];R=Math.max(.9,d+1)}}}
-      if(m.modo==='mostra'&&(dp>6||Math.abs(P.p.y-m.y)>1)){m.modo='segue';m.guida=null}
       if(m.modo==='segue'){m.ck-=dt;if(m.ck<0){m.ck=.18;
           // scorciatoia: vado dritto al punto piu' recente che vedo libero
           for(let i=m.cr.length-1;i>Math.max(0,m.cr.length-60);i-=3){const c=m.cr[i],q=pos(c);if(Math.abs(q[1]-m.y)<.25&&!!c.rel===!!(m.gp&&m.gp.dx!==undefined)&&Math.hypot(q[0]-m.x,q[2]-m.z)<14&&libero(m.x,m.z,q[0],q[2],m.y)){m.cr.splice(0,i);break}}}
@@ -153,21 +150,16 @@ function miao(w){M3??=MIMI.crea();const G=M3.G,wr=a=>Math.atan2(Math.sin(a),Math
       m.lont=dp>7.5||Math.abs(P.p.y-m.y)>2?m.lont+dt:0;if(m.lont>3.5&&P.on&&m.cr.length>3){tv2.set(m.x,m.y+.5,m.z).project(cam);const c=m.cr.at(-4),q=pos(c);tv.set(q[0],q[1]+.5,q[2]).project(cam);const vis=v=>v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;if(!vis(tv2)&&(!vis(tv)||m.lont>9)||m.lont>14){[m.x,m.y,m.z]=q;m.gp=c.rel;m.cr.splice(0,m.cr.length-4);m.lont=0}}
       if(T){const ex=T[0]-m.x,ez=T[1]-m.z,d=Math.hypot(ex,ez)||1,vm=cl((R-.7)*1.9,.9,8.2);m.v+=cl(vm-m.v,-dt*16,dt*11);const s=Math.min(d,m.v*dt);vx=ex/d*s;vz=ez/d*s;const g=wr(Math.atan2(ex,ez)-m.h);giro=g;m.h+=g*Math.min(1,dt*9);m.fermo=0}
       else{m.v=Math.max(0,m.v-dt*9);m.fermo+=dt;
-        if(m.modo==='posa'&&m.fermo>1.1&&!m.gp?.dx&&Math.hypot(P.v.x,P.v.z)<.6&&Math.abs(P.p.y-m.y)<.3&&(m.ck-=dt)<0){m.ck=.7;const g=meta_();if(g&&Math.hypot(g.x-m.x,g.z-m.z)>1.2){m.guida=g;m.modo='guida'}}}
+        }
       // gli vieni addosso: si scansa svelto, dal lato libero
       if(dp<1.05&&Math.abs(P.p.y-m.y)<1){const pv=Math.hypot(P.v.x,P.v.z);if(dp<.8||pv>1){const a0=Math.atan2(-dx,-dz),pa=Math.atan2(P.v.x,P.v.z),la=Math.sign(wr(a0-pa))||1,L_=pv>1?[pa+la*1.35,pa-la*1.35,a0,pa]:[a0,a0+.8,a0-.8,a0+1.5,a0-1.5];for(const a of L_){const sx=Math.sin(a),sz=Math.cos(a);if(!libero(m.x,m.z,m.x+sx*.45,m.z+sz*.45,m.y))continue;const u=Math.max(1.6,pv*.85);vx=sx*u*dt;vz=sz*u*dt;m.v=u;m.fermo=0;const g=wr(a-m.h);giro=g;m.h+=g*Math.min(1,dt*12);break}}}
       m.x+=vx;m.z+=vz;const[gy,gp]=ground(m.x,m.z,m.y,.12);if(Math.abs(gy-m.y)<.42)m.y+=cl(gy-m.y,-dt*5,dt*5);else if(gy<m.y-.42)m.y=Math.max(gy,m.y-dt*7);m.gp=gp;if(gp&&gp.dx!==undefined)m.y=gp.top}
     else if(state==='fine'){const a=Math.atan2(cam.position.x-P.p.x,cam.position.z-P.p.z);if(!m.fine){m.fine=1;m.arco=null;m.gp=null;m.h=a+.25}const la=cam.aspect<1?1.08:1.45,av=cam.aspect<1?-.55:.35;m.x=P.p.x-Math.cos(a)*la+Math.sin(a)*av;m.z=P.p.z+Math.sin(a)*la+Math.cos(a)*av;m.y=P.p.y;m.v=0;m.fermo=2}
     else m.fermo+=dt;
     // sguardo: verso di te, e ogni tanto verso la cosa da guardare
-    m.cocc-=dt;let L=[P.p.x,P.p.y+1.75,P.p.z];if(m.modo==='mostra'&&m.guida&&t%4.4<2)L=[m.guida.g[0]+(m.guida.g[0]-m.x)*.4,m.y+1.6,m.guida.g[1]+(m.guida.g[1]-m.z)*.4];if(!gioca_)L=[cam.position.x,cam.position.y,cam.position.z];
+    m.cocc-=dt;let L=[P.p.x,P.p.y+1.75,P.p.z];if(!gioca_)L=[cam.position.x,cam.position.y,cam.position.z];
     let yw=wr(Math.atan2(L[0]-m.x,L[2]-m.z)-m.h);const sed=m.fermo>.55&&!m.arco;let va=m.v/SCALA;if(!m.arco&&m.fermo>.1&&Math.abs(yw)>1.25){m.h+=Math.sign(yw)*dt*2.2;va=.55;giro=Math.sign(yw)*.7;if(m.fermo>.6)m.fermo=.5}
     const pi=-Math.atan2(L[1]-m.y-.95,Math.hypot(L[0]-m.x,L[2]-m.z)),guarda=m.fermo>.1?1:.35;
     const a=M3.posa(dt,{v:va,sit:sed,air:!!m.arco,vy:m.vy||0,giro:cl(giro,-1,1),yaw:yw*guarda,pit:pi*guarda,su:m.v>.3&&m.v<4.2||m.cocc>0?1:0,occhi:m.cocc>0&&m.cocc<1.2?0:null});M3.U.ap.value=a;M3.U.buio.value+=((w.luceT?0:.2)-M3.U.buio.value)*Math.min(1,dt*3);for(const q of M3.oc)q.visible=a>.5;
     G.position.set(m.x,m.y,m.z);G.rotation.y=m.h;G.visible=Math.hypot(cam.position.x-m.x,cam.position.y-m.y-.6,cam.position.z-m.z)>1.25;o.x=m.x;o.y=m.y;o.z=m.z});
   return o}
-const MIMI_DICE=[['Ciao! È andata via la corrente. Guarda la lavagna verde sulla parete.','Prima le luci. Poi compressore, ponte e porta.'],
-  ['Ti serve una scala: ponte 1 basso, ponte 2 a metà, ponte 3 in alto.','Da come li hai trovati: blu due volte, verde una volta, rosso una volta.'],
-  ['Hai letto la scheda di lavoro e la gomma vecchia, giù a sinistra?','Larghezza 205, fianco 55, cerchio R16. Scegli quella.'],
-  ['Scendi alla macchina blu e metti la ruota in equilibrio.','Ferma la ruota quando il punto rosso è nel verde.'],
-  ['Sali dalle casse a destra, poi aspetta il pallet giallo.','Il pallet ti porta dall\'altra parte: lì c\'è la leva del portone.'],['È mattina! Andiamo fuori.']];
