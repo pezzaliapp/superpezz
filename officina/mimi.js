@@ -135,7 +135,8 @@ function miao(w){M3??=MIMI.crea();const G=M3.G,wr=a=>Math.atan2(Math.sin(a),Math
     // ricordo la strada fatta da SuperPezz
     if(gioca_&&P.on){const u=m.cr.at(-1),q=u?pos(u):[1e9,0,0];if(Math.hypot(q[0]-P.p.x,q[2]-P.p.z)>.45||Math.abs(q[1]-P.p.y)>.4){const r=P.gp&&P.gp.dx!==undefined?P.gp:null;m.cr.push({x:P.p.x,y:P.p.y,z:P.p.z,rel:r,ox:r?P.p.x-r.x:0,oz:r?P.p.z-r.z:0});if(m.cr.length>400)m.cr.shift()}}
     if(m.gp&&!m.arco){m.x+=m.gp.dx||0;m.z+=m.gp.dz||0;m.y+=m.gp.dy||0}
-    if(m.arco){const a=m.arco,[x,y,z]=pos(a.c);a.t=Math.min(1,a.t+dt/a.T);const k=a.t,y0=m.y;m.x=a.a[0]+(x-a.a[0])*k;m.z=a.a[2]+(z-a.a[2])*k;m.y=a.a[1]+(y-a.a[1])*k+a.su*4*k*(1-k);m.vy=dt?(m.y-y0)/dt:0;const h=Math.atan2(x-a.a[0],z-a.a[2]);m.h+=wr(h-m.h)*Math.min(1,dt*14);m.v=4.6;m.fermo=0;if(k>=1){m.arco=null;m.gp=ground(m.x,m.z,m.y,.1)[1];m.v=2.5}}
+    if(P.mz&&gioca_){const q=P.mz.mimi,g=P.mz.g;tv.set(q[0],q[1],q[2]).applyQuaternion(g.quaternion).add(g.position);m.x=tv.x;m.y=tv.y;m.z=tv.z;m.h=P.mz.h+(q[3]?0:0);m.arco=null;m.gp=null;m.cr.length=0;m.v=0;m.fermo=2;m.modo='posa';m.lont=0}
+    else if(m.arco){const a=m.arco,[x,y,z]=pos(a.c);a.t=Math.min(1,a.t+dt/a.T);const k=a.t,y0=m.y;m.x=a.a[0]+(x-a.a[0])*k;m.z=a.a[2]+(z-a.a[2])*k;m.y=a.a[1]+(y-a.a[1])*k+a.su*4*k*(1-k);m.vy=dt?(m.y-y0)/dt:0;const h=Math.atan2(x-a.a[0],z-a.a[2]);m.h+=wr(h-m.h)*Math.min(1,dt*14);m.v=4.6;m.fermo=0;if(k>=1){m.arco=null;m.gp=ground(m.x,m.z,m.y,.1)[1];m.v=2.5}}
     else if(gioca_){let T=null,R=0;
       if(m.modo==='posa'){if(dp>3.6&&m.fermo>.2||Math.abs(P.p.y-m.y)>1)m.modo='segue'}
       if(m.modo==='segue'){m.ck-=dt;if(m.ck<0){m.ck=.18;
