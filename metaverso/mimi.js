@@ -13,7 +13,10 @@ const IX={};OS.forEach((o,i)=>IX[o[0]]=i);
 const P_=[];const cap=(a,b,r1,r2,bo,pe,z=0,t0=0,t1=0)=>P_.push({a,b,r1,r2,bo,pe,z,t0,t1}),ell=(c,r,bo,pe,z=0)=>P_.push({c,r,bo,pe,z});
 ell([0,.505,.215],[.135,.178,.19],'petto',.024);ell([0,.485,-.03],[.138,.158,.25],'schiena',.024);ell([0,.5,-.3],[.13,.162,.18],'bacino',.024);cap([0,.455,.3],[0,.6,.4],.12,.1,'petto',.028);cap([0,.578,.16],[0,.585,-.1],.088,.085,'schiena',.02);cap([0,.585,-.1],[0,.578,-.32],.085,.08,'bacino',.02);
 cap([0,.57,.34],[0,.74,.5],.112,.098,'collo',.026);
-ell([0,.805,.545],[.122,.112,.122],'testa',.011,1);ell([0,.765,.575],[.136,.078,.085],'testa',.016,1);cap([0,.845,.6],[0,.79,.655],.05,.034,'testa',.005,1);ell([.026,.752,.668],[.036,.03,.036],'testa',.005,1);ell([-.026,.752,.668],[.036,.03,.036],'testa',.005,1);ell([0,.728,.645],[.036,.026,.036],'testa',.007,1);ell([0,.779,.694],[.016,.012,.012],'testa',.001,1);
+ell([0,.805,.545],[.122,.112,.122],'testa',.011,1);ell([0,.765,.575],[.136,.078,.085],'testa',.016,1);ell([0,.868,.598],[.07,.042,.05],'testa',.006,1);cap([0,.838,.6],[0,.79,.692],.04,.023,'testa',.005,1);
+// muso in rilievo: ponte del naso, cuscinetti dei baffi, mento e naso sporgono davanti agli occhi
+for(const q of[1,-1]){cap([.036*q,.752,.61],[.022*q,.754,.695],.05,.026,'testa',.006,1);ell([.022*q,.752,.703],[.028,.025,.027],'testa',.004,1)}
+cap([0,.72,.6],[0,.724,.69],.04,.02,'testa',.007,1);ell([0,.779,.73],[.0135,.0105,.012],'testa',.0008,1);
 for(const s of[1,-1]){const n=s>0?'S':'D';
  cap([.082*s,.5,.24],[.09*s,.31,.215],.078,.047,'as'+n,.016,2,0,.4);cap([.09*s,.31,.215],[.083*s,.1,.27],.044,.03,'ab'+n,.01,2,.4,.9);ell([.083*s,.045,.295],[.038,.033,.053],'ap'+n,.006,2);cap([.083*s,.1,.27],[.083*s,.045,.28],.031,.034,'ap'+n,.007,2,.9,1);
  cap([.075*s,.48,-.3],[.1*s,.3,-.19],.108,.054,'ps'+n,.018,3,0,.4);cap([.1*s,.3,-.19],[.088*s,.17,-.39],.05,.03,'pb'+n,.014,3,.4,.72);cap([.088*s,.17,-.395],[.088*s,.05,-.36],.027,.028,'pg'+n,.008,3,.72,1);ell([.088*s,.038,-.325],[.036,.03,.058],'pp'+n,.006,3)}
@@ -29,7 +32,7 @@ function rete(f,lo,hi,h){const n=lo.map((l,i)=>Math.ceil((hi[i]-l)/h)+1),[nx,ny,
  const qd=(a,b,c,d,r)=>r?T.push(a,c,b,a,d,c):T.push(a,b,c,a,c,d);for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const s=F[id(i,j,k)]<0;if(s!==F[id(i+1,j,k)]<0)qd(ix[id(i,j-1,k-1)],ix[id(i,j,k-1)],ix[id(i,j,k)],ix[id(i,j-1,k)],!s);if(s!==F[id(i,j+1,k)]<0)qd(ix[id(i-1,j,k-1)],ix[id(i-1,j,k)],ix[id(i,j,k)],ix[id(i,j,k-1)],!s);if(s!==F[id(i,j,k+1)]<0)qd(ix[id(i-1,j-1,k)],ix[id(i,j-1,k)],ix[id(i,j,k)],ix[id(i-1,j,k)],!s)}
  return{ve,T}}
 function geometria(){const p=[],n=[],si=[],sw=[],inf=[],I=[];const grad=(f,x,y,z)=>{const e=.004,a=f(x+e,y,z)-f(x-e,y,z),b=f(x,y+e,z)-f(x,y-e,z),c=f(x,y,z+e)-f(x,y,z-e),l=Math.hypot(a,b,c)||1;return[a/l,b/l,c/l]};
- {const{ve,T}=rete(corpo,[-.2,-.02,-.88],[.2,.95,.74],.0145);for(let i=0;i<ve.length;i+=3){const x=ve[i],y=ve[i+1],z=ve[i+2];p.push(x,y,z);n.push(...grad(corpo,x,y,z));const W={};let pe=0,zo=[0,0,0],ts=0,tw=0;for(const q of P_){const d=Math.max(0,dist(q,x,y,z));if(d>.12)continue;const o=Math.exp(-d/.014)+1e-9,b=IX[q.bo];W[b]=(W[b]||0)+o;pe+=q.pe*o;tw+=o;if(q.z===1)zo[0]+=o;if(q.z===2||q.z===3){zo[1]+=o;ts+=(q.c?1:q.t0+(q.t1-q.t0)*q.h)*o}if(q.z===4){zo[2]+=o;ts+=(q.t0+(q.t1-q.t0)*q.h)*o}}
+ {const{ve,T}=rete(corpo,[-.2,-.02,-.88],[.2,.95,.8],.0145);for(let i=0;i<ve.length;i+=3){const x=ve[i],y=ve[i+1],z=ve[i+2];p.push(x,y,z);n.push(...grad(corpo,x,y,z));const W={};let pe=0,zo=[0,0,0],ts=0,tw=0;for(const q of P_){const d=Math.max(0,dist(q,x,y,z));if(d>.12)continue;const o=Math.exp(-d/.014)+1e-9,b=IX[q.bo];W[b]=(W[b]||0)+o;pe+=q.pe*o;tw+=o;if(q.z===1)zo[0]+=o;if(q.z===2||q.z===3){zo[1]+=o;ts+=(q.c?1:q.t0+(q.t1-q.t0)*q.h)*o}if(q.z===4){zo[2]+=o;ts+=(q.t0+(q.t1-q.t0)*q.h)*o}}
    // le articolazioni sfumano sull'osso vicino
    for(const q of P_)if(q.a&&q.z>1){const d=dist(q,x,y,z);if(d<.02&&q.h<.22){const o=OS[IX[q.bo]][1];if(o>=0)W[o]=(W[o]||0)+(.22-q.h)*2.2*Math.exp(-Math.max(0,d)/.014)}}
    const L=Object.entries(W).sort((a,b)=>b[1]-a[1]).slice(0,4);while(L.length<4)L.push([0,0]);const s=L.reduce((a,b)=>a+b[1],0)||1;si.push(...L.map(a=>+a[0]));sw.push(...L.map(a=>a[1]/s));inf.push(pe/(tw||1),zo[0]/(tw||1),zo[1]/(tw||1)-zo[2]/(tw||1),ts/((zo[1]+zo[2])||1))}for(const t of T)I.push(t)}
@@ -62,8 +65,10 @@ vec3 manto(vec3 p,vec3 n,vec4 I,float ce){
  if(I.y>1.5){float d=clamp(I.y-2.,0.,1.);vec3 f=mix(scuro*1.7,medio,smoothstep(.1,.5,I.w+(b-.5)*.4));f=mix(f,ocra*.9,smoothstep(.72,1.,I.w));c=mix(f,mix(L3(150.,98.,80.),bianco*.85,.15+.6*smoothstep(.45,.8,mn(vec3(p.x*190.,p.y*60.,p.z*40.)))),d);}
  return c;}
 vec4 viso(vec3 p,vec3 n){float y=p.y,v;if(y<.722)v=mix(925.,862.,(y-.700)/.022);else if(y<.752)v=mix(862.,792.,(y-.722)/.03);else if(y<.779)v=mix(792.,722.,(y-.752)/.027);else if(y<.834)v=mix(722.,552.,(y-.779)/.055);else v=mix(552.,210.,(y-.834)/.088);
- float u=468.+p.x*2480.;vec3 t=texture2D(muso,vec2(u/940.,1.-v/940.)).rgb;
- float m=smoothstep(.0,.42,n.z)*smoothstep(.565,.60,p.z)*smoothstep(.0,-.025,abs(p.x)-min(.132,.05+(y-.70)*1.15))*smoothstep(.916,.885,y+abs(p.x)*.12)*smoothstep(.703,.716,y);return vec4(t,m);}
+ // sui lati del muso la foto segue la profondita', cosi' non si stira
+ float ba=smoothstep(.812,.778,y),ax=abs(p.x),sg=p.x<0.?-1.:1.,fx=ax+ba*smoothstep(.012,.034,ax)*max(0.,.722-p.z)*.34;
+ vec3 t=texture2D(muso,vec2((468.+sg*fx*2480.)/940.,1.-v/940.)).rgb,t2=texture2D(muso,vec2((468.-fx*2480.)/940.,1.-v/940.)).rgb;t=mix(t,t2,ba*smoothstep(.02,.04,ax));
+ float m=smoothstep(.0,.42,n.z)*smoothstep(.565,.60,p.z)*smoothstep(.0,-.025,abs(p.x)-min(.132,.05+(y-.70)*1.15))*smoothstep(.916,.885,y+abs(p.x)*.12)*smoothstep(.703,.716,y);float bo=mix(.098,.128,smoothstep(.715,.765,y));m*=mix(1.,smoothstep(bo,bo-.028,fx),ba);return vec4(t,m);}
 `;
 // ---- movimento: passi, trotto, corsa, seduto, salto; le zampe appoggiate restano ferme a terra ----
 function moto(bo){const wp=OS.map(()=>V()),wq=OS.map(()=>new THREE.Quaternion()),RD={},A=V(),B=V(),C=V(),D=V(),q1=new THREE.Quaternion(),e1=new THREE.Euler(),X1=V(1,0,0);
@@ -112,11 +117,10 @@ function crea(){const g=geometria(),N=touch?9:16,lay=new Float32Array(N);for(let
  // occhi veri della foto, su una calotta; chiusi si vede la foto con le palpebre abbassate
  const te=bo[IX.testa],rel=(x,y,z)=>V(x-OS[4][2],y-OS[4][3],z-OS[4][4]),oc=[];for(const s of[1,-1]){const q=new THREE.PlaneGeometry(.078*-s,.064,14,12),a=q.attributes.position,ex=.0555*s,ey=.836;let z0=.74;while(corpo(ex,ey,z0)>0)z0-=.001;const e=.006,nx=corpo(ex+e,ey,z0)-corpo(ex-e,ey,z0),ny=corpo(ex,ey+e,z0)-corpo(ex,ey-e,z0),nz=corpo(ex,ey,z0+e)-corpo(ex,ey,z0-e);for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i);a.setZ(i,.0062-(x*x+y*y)*4.2)}q.computeVertexNormals();const m=new THREE.Mesh(q,new THREE.MeshStandardMaterial({map:TX.occhio,transparent:true,roughness:.14,side:THREE.DoubleSide,emissive:0xffffff,emissiveMap:TX.occhio,emissiveIntensity:.2,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));m.position.copy(rel(ex,ey,z0));m.rotation.set(Math.atan2(-ny,Math.hypot(nx,nz)),Math.atan2(nx,nz)*.86,0,'YXZ');m.renderOrder=2;te.add(m);oc.push(m)}
  // baffi e sopracciglia
- {const L=[];const filo=(a,d,l,c)=>{let p=V(...a);for(let i=0;i<6;i++){const k=i/6,q=p.clone().addScaledVector(V(...d).normalize(),l/6);q.y-=c*(k*k)*l*.22;L.push(...rel(p.x,p.y,p.z).toArray(),...rel(q.x,q.y,q.z).toArray());p=q}};for(const s of[1,-1]){for(let i=0;i<9;i++)filo([s*(.046+(i%3)*.006),.765-(i/3|0)*.008,.672-(i%3)*.009],[s,.16-(i/3|0)*.2+(i%3)*.05,.16-(i%3)*.16],.13+(i*7%5)*.012,1);for(let i=0;i<3;i++)filo([s*(.05+i*.008),.872,.626],[s*(.6+i*.3),1,.25],.075,1)}
+ {const L=[];const filo=(a,d,l,c)=>{let p=V(...a);for(let i=0;i<6;i++){const k=i/6,q=p.clone().addScaledVector(V(...d).normalize(),l/6);q.y-=c*(k*k)*l*.22;L.push(...rel(p.x,p.y,p.z).toArray(),...rel(q.x,q.y,q.z).toArray());p=q}};for(const s of[1,-1]){for(let i=0;i<9;i++)filo([s*(.046+(i%3)*.006),.765-(i/3|0)*.008,.712-(i%3)*.012],[s,.16-(i/3|0)*.2+(i%3)*.05,.16-(i%3)*.16],.13+(i*7%5)*.012,1);for(let i=0;i<3;i++)filo([s*(.05+i*.008),.872,.626],[s*(.6+i*.3),1,.25],.075,1)}
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(L,3));te.add(new THREE.LineSegments(q,new THREE.LineBasicMaterial({color:0xf4efe4,transparent:true,opacity:.75})))}
  return Object.assign({G,bo,sk,oc,U,pelo:g,tri:g.index.count/3*N},moto(bo))}
 return{crea,OS,IX}})();
-
 
 // un solo Mimi per tutto il MetaVerso: passa da un mondo all'altro
 let M3=null;

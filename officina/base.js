@@ -36,13 +36,14 @@ const n3=(x,y,z)=>Math.sin(x*1.7+z*.9+1.3)*Math.sin(y*2.1+x*.7)*.5+Math.sin(z*2.
 const RIM={value:new THREE.Color()};
 function makePezz(){
   const map=TX.hero,bmap=TX.schiena,g=new THREE.Group(),root=new THREE.Group(),H=2.36,Wd=H*.75;map.repeat.set(1/8,1/map.rows);bmap.repeat.set(1/7,1/2);
-  const m=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.3,toneMapped:false,fog:false,side:THREE.DoubleSide}),q=new THREE.Mesh(new THREE.PlaneGeometry(Wd,H,48,64).translate(0,H/2-.045,0),m);q.castShadow=true;q.renderOrder=5;root.add(q);g.add(root);
+  const m=new THREE.MeshBasicMaterial({map,transparent:true,alphaTest:.3,toneMapped:false,fog:false,side:THREE.DoubleSide}),q=new THREE.Mesh(new THREE.PlaneGeometry(Wd,H,96,128).translate(0,H/2-.045,0),m);q.castShadow=true;q.renderOrder=5;root.add(q);g.add(root);
   const RU={rM:{value:TX.heroR},rL:{value:new V3(0,0,1)},rS:{value:1}},PX=149,RK=80/PX;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,RU);
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform sampler2D rM;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.z+=texture2D(rM,vUv).r*'+RK.toFixed(4)+';');
+    s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n{vec4 q=projectionMatrix*vec4(mvPosition.xyz*(1.-min(.3,.3*-mvPosition.z)/max(.5,-mvPosition.z)),1.);gl_Position.z=q.z/q.w*gl_Position.w;}');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D rM;uniform vec3 rL;uniform float rS;').replace('#include <color_fragment>',`#include <color_fragment>
       {vec2 e=vec2(${(3/2112).toFixed(6)},${(3/1408).toFixed(6)});if(rS<0.)e=vec2(${(3/1848).toFixed(6)},${(3/704).toFixed(6)});
-      vec3 n=normalize(vec3(texture2D(rM,vUv-vec2(e.x,0.)).r-texture2D(rM,vUv+vec2(e.x,0.)).r,texture2D(rM,vUv-vec2(0.,e.y)).r-texture2D(rM,vUv+vec2(0.,e.y)).r,6./80.*1.6));
+      vec3 n=normalize(vec3(texture2D(rM,vUv-vec2(e.x,0.)).g-texture2D(rM,vUv+vec2(e.x,0.)).g,texture2D(rM,vUv-vec2(0.,e.y)).g-texture2D(rM,vUv+vec2(0.,e.y)).g,6./80.*1.6));
       diffuseColor.rgb*=clamp(1.+.34*(dot(n,rL)-rL.z*.82),.7,1.22);}`)};
   const P={g,root,q,m,hd:0,want:null,sB:false,ph:0,sq:0,sv:0,face:1,fx:1,lean:0,back:false,bk:0,still:0};
   const set=f=>map.offset.set((f%8)/8,1-(Math.floor(f/8)+1)/map.rows);
@@ -61,7 +62,7 @@ function makePezz(){
     if(P.fo!=null&&st!=='win')f=P.fo;P.hb=B;P.hf=B?(f<12?f:f<16?12:13):f;if(B){setB(P.hf);ln=0}else set(f);const mp=B?bmap:map;if(m.map!==mp)m.map=mp;RU.rM.value=B?TX.schienaR:TX.heroR;RU.rS.value=B?-1:1;P.lean+=(ln-P.lean)*Math.min(1,dt*10);P.sv+=(-P.sq*240-P.sv*16)*dt;P.sq+=P.sv*dt;const y=Math.max(.7,1+P.sq*.8);
     g.rotation.y=a;const tw=Math.max(.15,Math.abs(P.bk*2-1)),s=B?tw:(Math.abs(P.fx)<.12?.12*P.face:P.fx)*tw;q.scale.set(s/Math.sqrt(y),y,1);q.rotation.z=P.lean*P.face;q.position.y=up;
     // la figura ruota davvero di quanto il corpo si scosta dalla posa disegnata (tre quarti di fronte, oppure di schiena)
-    const R0=B?wr(th-Math.PI):th*P.face<0?0:th-P.face*.9,rt=Math.max(-.62,Math.min(.62,R0));P.rt=(P.rt||0)+(rt-(P.rt||0))*Math.min(1,dt*14);q.rotation.y=P.rt;
+    const R0=B?wr(th-Math.PI):th*P.face<0?0:th-P.face*.9,rt=B?Math.max(-.62,Math.min(.62,R0)):P.face*Math.max(-.4,Math.min(.64,R0*P.face));P.rt=(P.rt||0)+(rt-(P.rt||0))*Math.min(1,dt*14);q.rotation.y=P.rt;
     if(W&&W.sd){const L=RU.rL.value.copy(W.sd).normalize(),b=a+P.rt,c=Math.cos(b),s_=Math.sin(b),x=L.x*c-L.z*s_,z=L.x*s_+L.z*c;L.set(x*Math.sign(s||1),L.y,Math.max(.15,z))}};
   return P}
 
