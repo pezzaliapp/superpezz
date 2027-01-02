@@ -73,15 +73,3 @@ const post=(()=>{const V='varying vec2 u;void main(){u=uv;gl_Position=vec4(posit
     pass(fin,ft,null);R.shadowMap.autoUpdate=au}})();
 function render(){R.render(W.s,cam);if(CINE.q>0)post(W)}
 
-// ================= Mimi, la guida =================
-function mimi(w,x,z){const g=new THREE.Group(),t=TX.mimi;t.repeat.set(.5,1);
-  const vel=new THREE.MeshStandardMaterial({color:lin('#8a1f3d'),roughness:.75}),oro=new THREE.MeshStandardMaterial({color:lin('#ffcf5a'),roughness:.25,metalness:.9});
-  const cu=new THREE.Mesh(new THREE.SphereGeometry(.82,40,20).scale(1,.27,1).translate(0,.24,0),vel);const tr=new THREE.Mesh(new THREE.TorusGeometry(.815,.035,10,56).rotateX(Math.PI/2).translate(0,.24,0),oro);cu.castShadow=cu.receiveShadow=tr.castShadow=true;g.add(cu,tr);
-  for(let i=0;i<4;i++){const a=i*Math.PI/2+.785,k=new THREE.Mesh(new THREE.SphereGeometry(.075,14,10),oro);k.position.set(Math.cos(a)*.86,.2,Math.sin(a)*.86);g.add(k)}
-  const H=1.42,m=new THREE.Mesh(new THREE.PlaneGeometry(H*457/700,H).translate(0,H/2,0),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.35,toneMapped:false,fog:false,side:THREE.DoubleSide}));m.position.y=.27;m.castShadow=true;m.renderOrder=5;g.add(m);
-  const hl=spr(0xffcf8a,3.4,.28);hl.position.y=.9;g.add(hl);
-  const L=[['Mimi','cerca 5 cristalli per mondo'],['Mimi','segui la freccia gialla'],['Mimi','due salti ti portano più in alto'],['Mimi','i cristalli aprono il portale']].map(([a,b])=>{const l=label(a,b,'#ffe2b0',3.4);l.position.y=2.12;l.renderOrder=6;l.visible=false;g.add(l);return l});
-  g.position.set(x,0,z);w.s.add(g);cyl(w,x,z,.75,1.3,1.3);let near=false,pu=0;
-  w.tick.push((tm,dt)=>{const yw=Math.atan2(cam.position.x-x,cam.position.z-z);m.rotation.y=yw;const b=Math.sin(tm*2.1);m.scale.set(1-b*.004,1+b*.011,1);
-    const d=P?Math.hypot(P.p.x-x,P.p.z-z):9,n=d<2.7&&state==='play',c=tm%4.3;t.offset.x=(n?(tm%3>.9&&tm%3<2.4):c<.16||(c>.34&&c<.46))?.5:0;L.forEach((l,i)=>l.visible=i===Math.floor(tm/4.5)%L.length);
-    pu-=dt||0;if(n&&!near)pu=0;near=n;if(n&&pu<=0){pu=2.6;sfx('purr');burst(x,1.55,z,['#ff6b8e','#ffd0dc'],4,1.2)}})}
