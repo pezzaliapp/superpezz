@@ -33,6 +33,11 @@ Frecce, mouse o dito per curvare; spazio, clic o pulsante tenuto premuto per il 
 **Avventura** porta SuperPezz in quattro sport: sci d'acqua dietro al motoscafo di Capitan Squalo, surf con salti e tubi, canoa tra le rapide contro Squalo e i pesci, parapendio dalla montagna fino alla zattera. Medaglie e record restano salvati nel browser.
 Frecce, mouse o dito per curvare; spazio, clic o pulsante per saltare, pagaiare forte o frenare. Serve la rete. I file sono nella cartella `avventura`; a ogni modifica aumenta il numero dopo `?v=` in `avventura/index.html`.
 
+## SuperPezz al lavoro
+
+**Officina** è un'avventura in 3D: di notte è andata via la corrente e SuperPezz deve rimettere in moto l'officina, tra leve, ponti sollevatori, gomme e una ruota da equilibrare. Il gatto Mimi, in 3D, lo segue e dà consigli.
+Frecce, mouse o levetta per correre; spazio, clic o pulsante per saltare; E o il pulsante giallo per usare le cose. I file sono nella cartella `officina`; a ogni modifica aumenta il numero dopo `?v=` in `officina/index.html`.
+
 ## Contenuto
 
 È un sito statico: `index.html` contiene il gioco, i file `.webp` la grafica, `sw.js` l'uso senza rete.
